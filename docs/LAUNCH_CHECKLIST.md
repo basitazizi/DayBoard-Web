@@ -6,14 +6,17 @@ Nothing in this repository has been deployed. No DNS, database, app or iOS proje
 
 | # | Item | Where it's used | Current value |
 |---|------|-----------------|---------------|
-| 1 | Confirm the Google Play URL | `PLAY_URL` in `lib/site.ts` | `https://play.google.com/store/apps/details?id=dev.dayboard.app` (from the Android project's app id; not checked against the live listing) |
-| 2 | Final website domain | `NEXT_PUBLIC_SITE_URL` | placeholder `https://www.dayboard.dev`. dayboard.dev itself is the app and must stay as it is |
-| 3 | Arvylin's registered legal name and country | Terms (`COMPANY.legalName`, `COMPANY.country`) | blank: the Terms show "[to be confirmed before launch]" |
-| 4 | Support email | `CONTACT_EMAIL` | the address already public on dayboard.dev/privacy and the Play listing |
-| 5 | Legal review of Privacy Policy, Terms, Cookies, Data deletion | `app/privacy`, `app/terms`, … | drafts; they show a "Draft for review" note until `LEGAL_REVIEWED = true` |
-| 6 | Confirm "free, no ads, no selling, no cross-app tracking" | home, Privacy & Security | taken from the current dayboard.dev privacy policy |
-| 7 | iPhone screenshots (below) | `IOS_SCREENS` | none yet |
-| 8 | Email provider for the waitlist | `lib/waitlist/services.ts` | written for Resend; any provider with an HTTPS API works |
+| 1 | Google Play URL | `PLAY_URL` | **Confirmed** by the owner (the share link's `pcampaignid` parameter is left off) |
+| 2 | Website domain | `NEXT_PUBLIC_SITE_URL` | **Confirmed**: `https://www.dayboard.dev`. dayboard.dev itself stays the app |
+| 3 | Who runs DayBoard | Terms, Privacy | **Confirmed**: Arvylin is the name of an independent developer, not a registered company, with no trademark. The site never calls it a company. Update `COMPANY.registered` in `lib/site.ts` if that changes |
+| 4 | Country whose laws govern the Terms | `COMPANY.country` | **Still needed.** The Terms show "[to be confirmed before launch]" |
+| 5 | Data practices | home, Privacy & Security, Privacy | **Confirmed**: no ads, no data-sharing or data-selling agreements, data only on the device or in Supabase |
+| 6 | Price | Terms, FAQ, Privacy | **Confirmed**: free with no subscription today; optional paid features possible later. The Terms say users will be told clearly before any charge |
+| 7 | Support email | `CONTACT_EMAIL` | the address already public on dayboard.dev/privacy and the Play listing |
+| 8 | Third-party terms and privacy links | `lib/third-parties.ts` | Added. Anthropic's links were checked; **click through the others once** (Supabase, Vercel, Cloudflare, Google, Apple, Instructure): they couldn't be opened from the build environment |
+| 9 | Final legal read-through | legal pages | the "Draft for review" note comes off when `LEGAL_REVIEWED = true` in `lib/site.ts` |
+| 10 | iPhone screenshots (below) | `IOS_SCREENS` | none yet |
+| 11 | Email service for the waitlist | `lib/waitlist/services.ts` | **Later**, once a sending domain is chosen. Code is written for Resend; add the chosen service to `lib/third-parties.ts` and the Privacy Policy when it's switched on |
 
 ### iPhone screenshots
 

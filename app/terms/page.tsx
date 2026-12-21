@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal";
+import { ThirdPartyLinks } from "@/components/third-party-links";
 import { COMPANY, CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,14 +14,14 @@ export const metadata: Metadata = {
 const TBC = "[to be confirmed before launch]";
 
 export default function TermsPage() {
-  const legalName = COMPANY.legalName || `${COMPANY.name} ${TBC}`;
   return (
     <LegalPage
       title="Terms of Service"
       intro={
         <p>
-          These terms are an agreement between you and {legalName} (&ldquo;we&rdquo;) for using DayBoard on the web, Android and iPhone. By using DayBoard
-          you agree to them. If you don&rsquo;t agree, please don&rsquo;t use it.
+          DayBoard is made by {COMPANY.name}, the name of its independent developer (&ldquo;we&rdquo;). {COMPANY.name} is not a registered company.
+          These terms are an agreement between you and us for using DayBoard on the web, Android and iPhone. By using DayBoard you agree to them. If
+          you don&rsquo;t agree, please don&rsquo;t use it.
         </p>
       }
     >
@@ -52,15 +53,22 @@ export default function TermsPage() {
 
       <h2>Other services</h2>
       <p>
-        DayBoard can read a Canvas calendar feed you provide, and is distributed through Google Play and, later, Apple&rsquo;s App Store and TestFlight.
-        Those services have their own terms. DayBoard isn&rsquo;t affiliated with, endorsed by or sponsored by Instructure, Google, Apple or any school.
+        DayBoard relies on the services below, and can read a Canvas calendar feed you provide. When you use them through DayBoard, their own terms
+        and privacy policies also apply. DayBoard isn&rsquo;t affiliated with, endorsed by or sponsored by any of them, or by any school.
       </p>
+      <ThirdPartyLinks />
 
       <h2>Beta software</h2>
       <p>Beta versions, such as the iPhone app on TestFlight, are for testing. They may be unfinished, change, or lose data. Keep anything important elsewhere too.</p>
 
+      <h2>Price</h2>
+      <p>
+        DayBoard is free and has no ads. We may offer optional paid features in the future. If we do, we will say clearly what costs what before you
+        are charged, any payment will need your agreement, and these terms will be updated first.
+      </p>
+
       <h2>Changes and availability</h2>
-      <p>DayBoard is free. We may change, add or remove features, and may stop offering DayBoard. If we plan to shut it down, we will try to give notice so you can download your data.</p>
+      <p>We may change, add or remove features, and may stop offering DayBoard. If we plan to shut it down, we will try to give notice so you can download your data.</p>
 
       <h2>No warranty</h2>
       <p>To the extent the law allows, DayBoard is provided &ldquo;as is&rdquo;, without warranties of any kind. Nothing in these terms limits rights you have under consumer law that cannot be limited.</p>

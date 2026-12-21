@@ -1,5 +1,5 @@
 export const FAQ: readonly { q: string; a: string }[] = [
-  { q: "Is DayBoard free?", a: "Yes. DayBoard is free on Android and the web, with no ads." },
+  { q: "Is DayBoard free?", a: "Yes. DayBoard is free on Android and the web, with no ads and no subscription. Optional paid extras may come later; if they do, we’ll say clearly what costs what before anyone is charged." },
   { q: "Do I need an account?", a: "No. Without one, your plans are stored on your device. Sign in if you want them on more than one device, or to use the full assistant." },
   { q: "Is DayBoard on iPhone?", a: "Not yet. A native iPhone app is preparing for TestFlight. Join the iOS waitlist and we’ll email you when the beta opens. Until then, DayBoard works in Safari at dayboard.dev." },
   { q: "Which Android phones does it work on?", a: "DayBoard is on Google Play. The listing shows whether your phone is supported." },

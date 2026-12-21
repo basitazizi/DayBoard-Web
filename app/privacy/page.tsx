@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal";
+import { ThirdPartyLinks } from "@/components/third-party-links";
 import { APP_URL, COMPANY, CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       intro={
         <p>
-          DayBoard is a planner for students, made by {COMPANY.name}. This policy covers the DayBoard web app, the Android app, the iPhone app once it is
+          DayBoard is a planner for students, made by {COMPANY.name}, the name of its independent developer ({COMPANY.name} is not a registered company). This policy covers the DayBoard web app, the Android app, the iPhone app once it is
           available, the iOS waitlist and this website. Until this version is approved, the policy in force for the web and Android apps is the one at{" "}
           <a href={`${APP_URL}/privacy`} className="text-link text-white">dayboard.dev/privacy</a>.
         </p>
@@ -41,23 +42,24 @@ export default function PrivacyPage() {
       <h2>How it is used</h2>
       <p>
         Only to run DayBoard for you: to show your plans, sync them between your devices, plan study sessions and answer your questions. We do not sell
-        your information, show ads, or use it to track you across other apps or websites.
+        your information, show ads, or use it to track you across other apps or websites. DayBoard has no subscription; if optional paid features are
+        added later, this policy will be updated before then.
       </p>
 
       <h2>Services that help run DayBoard</h2>
-      <ul>
-        <li><strong>Supabase</strong> stores accounts and data for signed-in users.</li>
-        <li><strong>Vercel</strong> hosts the website and the web app.</li>
-        <li>
-          <strong>Anthropic</strong> powers the full assistant. When you are signed in and ask an open question or add something from a photo, your message,
-          the photo and a summary of your schedule are sent to it to produce an answer. Simple questions and typed adds are handled on your device.
-        </li>
-        <li>
-          <strong>Your browser&rsquo;s speech recognition</strong> turns speech into text when you use voice input on the web. Depending on your browser, the
-          audio may be processed by its maker. DayBoard never records or stores audio.
-        </li>
-        <li><strong>Cloudflare Turnstile</strong> checks that a person, not a bot, is signing up with email or joining the iOS waitlist.</li>
-      </ul>
+      <p>
+        We don&rsquo;t sell or share your information with anyone for their own use, and have no data-sharing or data-selling agreements. Your data is
+        kept on your device or, if you have an account, in DayBoard&rsquo;s Supabase database. These services help run DayBoard, and each has its own
+        terms and privacy policy:
+      </p>
+      <ThirdPartyLinks />
+      <p>
+        When you are signed in and ask the assistant an open question or add something from a photo, your message, the photo and a summary of your
+        schedule are sent to Anthropic to produce an answer. Simple questions and typed adds are handled on your device. When you use voice input on
+        the web, your browser&rsquo;s own speech recognition turns speech into text; depending on your browser, the audio may be processed by its maker.
+        DayBoard never records or stores audio.
+      </p>
+      <p>When the iOS waitlist opens, the email service that sends its emails will be added here.</p>
 
       <h2>Smart Scan on iPhone</h2>
       <p>
