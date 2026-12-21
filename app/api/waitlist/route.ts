@@ -36,10 +36,10 @@ export async function POST(req: Request) {
 
   const parsed = waitlistSchema.safeParse(body);
   if (!parsed.success) {
-    const message = parsed.error.issues.find((i) => i.path[0] === "email")?.message ?? "Check the form and try again.";
-    return json({ ok: false, error: "invalid", message }, 400);
+    const issue = parsed.error.issues.find((i) => ["email", "name", "reason"].includes(String(i.path[0])));
+    return json({ ok: false, error: "invalid", field: issue?.path[0] ?? null, message: issue?.message ?? "Check the form and try again." }, 400);
   }
-  const { email, turnstileToken, company, elapsed } = parsed.data;
+  const { email, name, reason, turnstileToken, company, elapsed } = parsed.data;
 
   // Bots: a filled hidden field, or a form sent faster than a person can type. They get the normal reply and nothing happens.
   if (company || (elapsed > 0 && elapsed < 1200)) return json(ACCEPTED);
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
   if (rateLimited(`email:${email}`, 3, 60 * 60_000)) return json(ACCEPTED);
 
   try {
-    const result = await joinWaitlist(cfg, email);
+    const result = await joinWaitlist(cfg, { email, name, reason: reason.replace(/\s+/g, " ") });
     if (result === "failed") {
       return json({ ok: false, error: "server", message: "We couldn’t add you just now, and nothing was saved. Please try again in a few minutes." }, 502);
     }

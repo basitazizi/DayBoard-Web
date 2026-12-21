@@ -9,6 +9,8 @@ export type WaitlistWelcomeProps = {
   siteUrl: string;
   appUrl: string;
   unsubscribeUrl: string;
+  /** Optional first name, already validated. */
+  name?: string;
 };
 
 export const WELCOME_SUBJECT = "You're on the DayBoard iOS waitlist!";
@@ -38,7 +40,7 @@ const darkCss = `
 
 const p = { margin: "16px 0 0", fontSize: "16px", lineHeight: "1.6", color: body, fontFamily: font };
 
-export function WaitlistWelcome({ siteUrl, appUrl, unsubscribeUrl }: WaitlistWelcomeProps) {
+export function WaitlistWelcome({ siteUrl, appUrl, unsubscribeUrl, name }: WaitlistWelcomeProps) {
   const appHost = appUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
     <Html lang="en" dir="ltr">
@@ -86,7 +88,7 @@ export function WaitlistWelcome({ siteUrl, appUrl, unsubscribeUrl }: WaitlistWel
               aria-level={1}
               style={{ margin: 0, fontSize: "32px", lineHeight: "1.1", fontWeight: 600, letterSpacing: "-0.8px", color: ink, fontFamily: font }}
             >
-              You&rsquo;re on the list.
+              {name ? `You\u2019re on the list, ${name}.` : "You\u2019re on the list."}
             </Text>
             <Text className="m" style={{ ...p, marginTop: "18px" }}>
               Thanks for joining the waitlist for DayBoard on iPhone. Your spot is saved. There&rsquo;s nothing else you need to do.
@@ -193,9 +195,9 @@ WaitlistWelcome.PreviewProps = {
 export default WaitlistWelcome;
 
 /** Plain-text twin, for clients and filters that read text only. */
-export function waitlistWelcomeText({ siteUrl, appUrl, unsubscribeUrl }: WaitlistWelcomeProps) {
+export function waitlistWelcomeText({ siteUrl, appUrl, unsubscribeUrl, name }: WaitlistWelcomeProps) {
   return [
-    "You're on the list.",
+    name ? `You're on the list, ${name}.` : "You're on the list.",
     "",
     "Thanks for joining the waitlist for DayBoard on iPhone. Your spot is saved. There's nothing else you need to do.",
     "",

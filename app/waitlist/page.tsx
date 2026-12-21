@@ -20,27 +20,27 @@ const FEATURES = [
   {
     key: "homeWidgets" as const,
     title: "Widgets",
-    body: "What’s next, on your Home Screen and Lock Screen, in small, medium and large sizes.",
+    body: "What’s next, on your Home Screen and Lock Screen.",
     alt: "DayBoard widgets on the iPhone Home Screen"
   },
   {
     key: "lockScreen" as const,
     title: "Live Activities",
-    body: "A running focus session, or the class happening now, stays on the Lock Screen and in the Dynamic Island. Mark it done or skip it without opening the app.",
+    body: "Your current class or focus session in the Dynamic Island. Mark it done from the Lock Screen.",
     alt: "A DayBoard Live Activity on the iPhone Lock Screen"
   },
   {
     key: "smartScan" as const,
     title: "Smart Scan",
-    body: "Photograph a timetable or a list of deadlines. It’s read on your iPhone, and you choose what to add.",
+    body: "Snap a timetable. It’s read on your iPhone and you pick what to add.",
     alt: "DayBoard Smart Scan reading a timetable on iPhone"
   }
 ];
 
 const STEPS = [
-  { when: "Now", title: "You join", body: "One welcome email, right away, so you know it worked." },
-  { when: "Next", title: "TestFlight beta", body: "We email you an invitation to try the beta through Apple’s TestFlight app." },
-  { when: "Later", title: "App Store", body: "One email when DayBoard for iPhone is on the App Store." }
+  { when: "Now", title: "You join", body: "A quick welcome email." },
+  { when: "Next", title: "TestFlight beta", body: "Your invite to try it early." },
+  { when: "Later", title: "App Store", body: "One note at launch." }
 ];
 
 export default function WaitlistPage() {
@@ -56,7 +56,7 @@ export default function WaitlistPage() {
           aria-hidden="true"
           className="pointer-events-none absolute -right-56 top-20 size-[900px] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(192,192,192,.12),transparent_70%)]"
         />
-        <div className="wrap relative grid items-start gap-14 pb-24 pt-14 md:pt-24 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-24 lg:pt-[104px]">
+        <div className="wrap relative grid items-start gap-14 pb-12 pt-14 md:pb-24 md:pt-24 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-24 lg:pt-[104px]">
           <div className="fade-in">
             <p className="mb-4 flex items-center gap-2.5 text-[15px] text-silver">
               <span aria-hidden="true" className="size-[7px] rounded-full bg-amber shadow-[0_0_0_4px_rgba(240,177,70,.14)]" />
@@ -67,10 +67,7 @@ export default function WaitlistPage() {
               <br />
               iPhone.
             </h1>
-            <p className="lede mt-6 max-w-[520px]">
-              The native iPhone app is nearly ready to test. Leave your email and we&rsquo;ll write when the TestFlight beta opens, and again when DayBoard
-              is on the App Store. No account needed.
-            </p>
+            <p className="lede mt-5 max-w-[460px]">Get an invite when the TestFlight beta opens, and a note at launch. No account needed.</p>
 
             {open ? (
               <WaitlistForm mode="live" siteKey={turnstileSiteKey()} />
@@ -93,23 +90,6 @@ export default function WaitlistPage() {
               </div>
             )}
 
-            <ul className="mt-11 grid max-w-[520px] gap-2.5 text-sm leading-relaxed text-mute-2">
-              {[
-                <>We store your email address and the date you joined. Nothing else.</>,
-                <>
-                  Unsubscribe from any email in one click, or ask us to{" "}
-                  <Link href="/data-deletion" className="underline underline-offset-[3px]">
-                    delete your entry
-                  </Link>
-                  .
-                </>,
-                <>No dates are promised. We&rsquo;ll write when there&rsquo;s something to try.</>
-              ].map((item, i) => (
-                <li key={i} className="relative pl-[18px] before:absolute before:left-0 before:top-[10px] before:h-px before:w-1.5 before:bg-[#5a5a5e]">
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="lg:pt-2.5">
@@ -122,11 +102,11 @@ export default function WaitlistPage() {
                 className="mx-auto w-[64%] max-w-[318px] lg:ml-auto lg:mr-0 lg:w-full"
               />
             ) : (
-              <dl className="grid gap-6 border-t border-line pt-6 lg:mt-24">
+              <dl className="hidden gap-6 border-t border-line pt-6 lg:mt-24 lg:grid">
                 {[
-                  ["Native", "Swift and SwiftUI, made for iPhone. Not a wrapper around the website."],
-                  ["Private by design", "Smart Scan reads photos on your iPhone. Reminders are scheduled on the device."],
-                  ["Works today", "DayBoard already runs in Safari on iPhone and on Android, so there’s nothing to lose by starting now."]
+                  ["Native", "Built in SwiftUI for iPhone."],
+                  ["Private", "Smart Scan reads photos on your iPhone."],
+                  ["Works today", "Already on the web and Android."]
                 ].map(([t, d]) => (
                   <div key={t}>
                     <dt className="font-medium text-white">{t}</dt>
@@ -144,9 +124,6 @@ export default function WaitlistPage() {
           <h2 id="made-for-iphone" className="display text-[clamp(2rem,1.4rem+2.4vw,3rem)] text-white">
             Made for iPhone.
           </h2>
-          <p className="lede mt-4 max-w-[560px]">
-            The iPhone app is built in SwiftUI, with the parts of iOS that keep your day in view.
-          </p>
           <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-7">
             {FEATURES.map((f) => {
               const shot = IOS_SCREENS[f.key];
@@ -181,7 +158,7 @@ export default function WaitlistPage() {
             ))}
           </ol>
           <p className="mt-8 max-w-[560px] text-[15px] leading-relaxed text-mute">
-            Can&rsquo;t wait? DayBoard works today in Safari at{" "}
+            Can&rsquo;t wait? Use DayBoard now at{" "}
             <a href={APP_URL} className="text-link text-white">
               dayboard.dev
             </a>

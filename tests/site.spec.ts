@@ -166,6 +166,19 @@ test.describe("iOS waitlist (closed in tests: nothing reaches Resend)", () => {
     await expect(email).toBeFocused();
   });
 
+  test("name and reason are optional, and checked when given", async ({ page }) => {
+    await page.goto("/waitlist");
+    await page.getByLabel("Email").fill("alex@example.com");
+    await page.getByLabel("First name").fill("<b>Alex</b>");
+    await page.getByRole("button", { name: "Join the waitlist" }).click();
+    await expect(page.locator("form [role=alert]")).toContainText("name");
+    await expect(page.getByLabel("First name")).toBeFocused();
+    await page.getByLabel("First name").fill("Alex");
+    await page.getByLabel("Why are you joining?").fill("Keeping classes in one place");
+    await page.getByRole("button", { name: "Join the waitlist" }).click();
+    await expect(page.getByRole("heading", { name: "You’re in, Alex." })).toBeFocused();
+  });
+
   test("the preview shows the confirmation screen", async ({ page }) => {
     await page.goto("/waitlist");
     await page.getByLabel("Email").fill("alex@example.com");

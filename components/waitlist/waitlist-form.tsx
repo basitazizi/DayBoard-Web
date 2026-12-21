@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { APP_URL } from "@/lib/site";
-import { emailSchema } from "@/lib/waitlist/schema";
+import { emailSchema, nameSchema, reasonSchema } from "@/lib/waitlist/schema";
 import { Turnstile } from "./turnstile";
 
 type View = "idle" | "sending" | "success" | "error";
+type Field = "email" | "name" | "reason";
 
 /**
  * mode "live": posts to /api/waitlist (only rendered when the server says the waitlist is open).
@@ -15,13 +16,17 @@ type View = "idle" | "sending" | "success" | "error";
 export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; siteKey?: string | null }) {
   const [view, setView] = useState<View>("idle");
   const [message, setMessage] = useState("");
+  const [errField, setErrField] = useState<Field | null>(null);
+  const [greet, setGreet] = useState("");
   const [joined, setJoined] = useState("");
   const [token, setToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
   const openedAt = useRef(0);
   const emailRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const reasonRef = useRef<HTMLTextAreaElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const ids = { email: useId(), err: useId(), fine: useId() };
+  const ids = { email: useId(), name: useId(), reason: useId(), err: useId() };
 
   useEffect(() => {
     openedAt.current = Date.now();
@@ -31,10 +36,19 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
     if (view === "success") headingRef.current?.focus();
   }, [view]);
 
-  function fail(msg: string) {
+  function fail(msg: string, f: Field | null = "email") {
     setView("error");
     setMessage(msg);
-    emailRef.current?.focus();
+    setErrField(f);
+    ({ email: emailRef, name: nameRef, reason: reasonRef } as const)[f ?? "email"].current?.focus();
+  }
+
+  function clearError() {
+    if (view === "error") {
+      setView("idle");
+      setMessage("");
+      setErrField(null);
+    }
   }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -43,7 +57,11 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
     const fd = new FormData(e.currentTarget);
     const check = emailSchema.safeParse(String(fd.get("email") ?? ""));
     if (!check.success) return fail(check.error.issues[0]?.message ?? "Enter a full email address, like name@example.com.");
-    if (mode === "live" && siteKey && !token) return fail("One moment: the security check is still loading. Try again in a second.");
+    const name = nameSchema.safeParse(String(fd.get("name") ?? ""));
+    if (!name.success) return fail(name.error.issues[0]?.message ?? "Check your name.", "name");
+    const reason = reasonSchema.safeParse(String(fd.get("reason") ?? ""));
+    if (!reason.success) return fail(reason.error.issues[0]?.message ?? "Check your reason.", "reason");
+    if (mode === "live" && siteKey && !token) return fail("One moment: the security check is still loading. Try again in a second.", null);
 
     setView("sending");
     setMessage("");
@@ -51,6 +69,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
     if (mode === "preview") {
       window.setTimeout(() => {
         setJoined(check.data);
+        setGreet(name.data);
         setView("success");
       }, 900);
       return;
@@ -62,17 +81,20 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: check.data,
+          name: name.data,
+          reason: reason.data,
           turnstileToken: token,
           company: String(fd.get("company") ?? ""),
           elapsed: Math.max(0, Date.now() - openedAt.current)
         })
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; field?: Field | null };
       if (res.ok && data.ok) {
         setJoined(check.data);
+        setGreet(name.data);
         setView("success");
       } else {
-        fail(data.message ?? "Something went wrong on our side, and nothing was saved. Please try again.");
+        fail(data.message ?? "Something went wrong on our side, and nothing was saved. Please try again.", data.field ?? (res.status === 400 ? "email" : null));
         setResetKey((k) => k + 1);
       }
     } catch {
@@ -90,15 +112,14 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
           </svg>
         </span>
         <h2 ref={headingRef} tabIndex={-1} className="mt-[18px] text-[30px] font-medium tracking-[-0.035em] text-white focus:outline-none">
-          You&rsquo;re on the list.
+          {greet ? `You\u2019re in, ${greet}.` : "You\u2019re on the list."}
         </h2>
         <p className="mt-2.5 leading-relaxed text-mute">
           {mode === "preview" ? (
             <>Preview only: nothing was sent or saved.</>
           ) : (
             <>
-              We&rsquo;ve sent a welcome email to <b className="break-all font-medium text-white">{joined}</b>. If it&rsquo;s not there in a few
-              minutes, check Promotions or Spam.
+              Welcome email sent to <b className="break-all font-medium text-white">{joined}</b>. Not there? Check Promotions or Spam.
             </>
           )}
         </p>
@@ -129,13 +150,14 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
           </li>
         </ol>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a href={APP_URL} className="btn btn-secondary">
-            Explore DayBoard on the web
+          <a href={APP_URL} className="btn btn-secondary h-14 w-full sm:w-auto">
+            Try DayBoard on the web
           </a>
           <button
             type="button"
             onClick={() => {
               setView("idle");
+              setGreet("");
               setResetKey((k) => k + 1);
               openedAt.current = Date.now();
             }}
@@ -150,13 +172,18 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
 
   const invalid = view === "error";
   const sending = view === "sending";
+  const bad = (f: Field) => invalid && errField === f;
+  const field =
+    "block w-full rounded-2xl border bg-[#0c0c0c] px-[18px] text-[17px] text-white transition-[border-color,box-shadow] placeholder:text-[#5f5f64] focus:border-silver focus:shadow-[0_0_0_4px_rgba(192,192,192,.16)] focus:outline-none read-only:opacity-70";
+  const border = (f: Field) => (bad(f) ? "border-rose" : "border-[#2a2a2a]");
 
   return (
-    <form onSubmit={submit} noValidate className="mt-9 max-w-[520px]">
-      <label htmlFor={ids.email} className="mb-2 block text-sm text-silver">
-        Email
-      </label>
-      <div className="flex flex-col gap-2.5 sm:flex-row">
+    <form onSubmit={submit} noValidate className="mt-9 grid max-w-[520px] gap-5">
+      <div>
+        <label htmlFor={ids.email} className="mb-2.5 flex items-baseline justify-between text-[15px] font-medium text-snow">
+          Email
+          <span className="text-[13px] font-normal text-mute-2">Required</span>
+        </label>
         <input
           ref={emailRef}
           id={ids.email}
@@ -167,24 +194,57 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
           autoCapitalize="none"
           spellCheck={false}
           required
+          aria-required="true"
           maxLength={254}
           placeholder="you@school.edu"
           readOnly={sending}
-          aria-invalid={invalid}
-          aria-describedby={`${ids.err} ${ids.fine}`}
-          onInput={() => invalid && (setView("idle"), setMessage(""))}
-          className={`h-[54px] w-full min-w-0 flex-1 rounded-[14px] border bg-[#0b0b0b] px-4 text-base text-white transition-[border-color,box-shadow] placeholder:text-[#6e6e73] focus:border-silver focus:shadow-[0_0_0_3px_rgba(192,192,192,.18)] focus:outline-none read-only:opacity-70 ${
-            invalid ? "border-rose" : "border-[#2a2a2a]"
-          }`}
+          aria-invalid={bad("email")}
+          aria-describedby={bad("email") ? ids.err : undefined}
+          onInput={clearError}
+          className={`${field} h-[60px] ${border("email")}`}
         />
-        <button type="submit" disabled={sending} aria-disabled={sending} className="btn btn-primary h-[54px] shrink-0">
-          {sending && (
-            <svg className="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-              <path d="M12 3a9 9 0 1 0 9 9" />
-            </svg>
-          )}
-          {sending ? "Joining…" : "Join the waitlist"}
-        </button>
+      </div>
+
+      <div>
+        <label htmlFor={ids.name} className="mb-2.5 flex items-baseline justify-between text-[15px] font-medium text-snow">
+          First name
+          <span className="text-[13px] font-normal text-mute-2">Optional</span>
+        </label>
+        <input
+          ref={nameRef}
+          id={ids.name}
+          name="name"
+          type="text"
+          autoComplete="given-name"
+          autoCapitalize="words"
+          maxLength={50}
+          placeholder="So we can say hi"
+          readOnly={sending}
+          aria-invalid={bad("name")}
+          aria-describedby={bad("name") ? ids.err : undefined}
+          onInput={clearError}
+          className={`${field} h-[60px] ${border("name")}`}
+        />
+      </div>
+
+      <div>
+        <label htmlFor={ids.reason} className="mb-2.5 flex items-baseline justify-between text-[15px] font-medium text-snow">
+          Why are you joining?
+          <span className="text-[13px] font-normal text-mute-2">Optional</span>
+        </label>
+        <textarea
+          ref={reasonRef}
+          id={ids.reason}
+          name="reason"
+          rows={3}
+          maxLength={280}
+          placeholder="e.g. keeping classes and deadlines in one place"
+          readOnly={sending}
+          aria-invalid={bad("reason")}
+          aria-describedby={bad("reason") ? ids.err : undefined}
+          onInput={clearError}
+          className={`${field} min-h-[112px] resize-none py-4 leading-snug ${border("reason")}`}
+        />
       </div>
 
       {/* Honeypot, hidden from people and screen readers. */}
@@ -195,16 +255,12 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
         </label>
       </div>
 
-      {mode === "live" && siteKey ? (
-        <div className="mt-3">
-          <Turnstile siteKey={siteKey} onToken={setToken} resetKey={resetKey} />
-        </div>
-      ) : null}
+      {mode === "live" && siteKey ? <Turnstile siteKey={siteKey} onToken={setToken} resetKey={resetKey} /> : null}
 
-      <p id={ids.err} role="alert" className={`flex items-start gap-2 text-sm text-[#ff9db3] ${invalid ? "mt-3" : ""}`}>
+      <p id={ids.err} role="alert" className={`flex items-start gap-2 text-[15px] text-[#ff9db3] ${invalid ? "" : "hidden"}`}>
         {invalid && (
           <>
-            <svg className="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg className="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 8v5M12 16.5v.01" strokeLinecap="round" />
             </svg>
@@ -212,12 +268,23 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
           </>
         )}
       </p>
-      <p id={ids.fine} className="mt-3.5 text-[13.5px] leading-relaxed text-mute-2">
-        We&rsquo;ll only email you about the iPhone beta and launch. Every email has an unsubscribe link.{" "}
-        <Link href="/privacy#waitlist" className="text-white underline underline-offset-[3px]">
-          Privacy Policy
-        </Link>
-      </p>
+
+      <div>
+        <button type="submit" disabled={sending} aria-disabled={sending} className="btn btn-primary h-[60px] w-full text-[17px]">
+          {sending && (
+            <svg className="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 9 9" />
+            </svg>
+          )}
+          {sending ? "Joining…" : "Join the waitlist"}
+        </button>
+        <p className="mt-3.5 text-center text-[14px] leading-relaxed text-mute-2">
+          Only beta and launch emails. Unsubscribe anytime.{" "}
+          <Link href="/privacy#waitlist" className="text-silver underline underline-offset-[3px]">
+            Privacy
+          </Link>
+        </p>
+      </div>
     </form>
   );
 }

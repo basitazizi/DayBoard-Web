@@ -27,7 +27,9 @@ export const unsubscribeUrl = (cfg: WaitlistConfig, email: string) => `${SITE_UR
 const log = (step: string, err: { name?: string; message?: string; statusCode?: number | null } | null) =>
   console.error(`waitlist: ${step} failed`, err?.name ?? "", err?.statusCode ?? "", err?.message ?? "");
 
-export async function joinWaitlist(cfg: WaitlistConfig, email: string): Promise<JoinResult> {
+export type Joiner = { email: string; name: string; reason: string };
+
+export async function joinWaitlist(cfg: WaitlistConfig, { email, name, reason }: Joiner): Promise<JoinResult> {
   const resend = client(cfg.resendKey);
 
   // 1. Is this address already known?
@@ -42,7 +44,8 @@ export async function joinWaitlist(cfg: WaitlistConfig, email: string): Promise<
       return "failed";
     }
     const member = inSegment.data.data.some((s) => s.id === cfg.segmentId);
-    if (member && !existing.data.unsubscribed) return "already"; // No second email, no second entry.
+    // Already on the list: no second entry, no second email, and nothing they typed overwrites the saved entry.
+    if (member && !existing.data.unsubscribed) return "already";
 
     if (!member) {
       const add = await resend.contacts.segments.add({ email, segmentId: cfg.segmentId });
@@ -53,7 +56,12 @@ export async function joinWaitlist(cfg: WaitlistConfig, email: string): Promise<
     }
     if (existing.data.unsubscribed) {
       // They unsubscribed before and chose to join again.
-      const upd = await resend.contacts.update({ email, unsubscribed: false });
+      const upd = await resend.contacts.update({
+        email,
+        unsubscribed: false,
+        ...(name ? { firstName: name } : {}),
+        ...(reason ? { properties: { join_reason: reason } } : {})
+      });
       if (upd.error) {
         log("resubscribe", upd.error);
         return "failed";
@@ -65,7 +73,13 @@ export async function joinWaitlist(cfg: WaitlistConfig, email: string): Promise<
     return "failed";
   } else {
     // 2. New address: save it in the waitlist segment.
-    const add = await resend.contacts.create({ email, unsubscribed: false, segments: [{ id: cfg.segmentId }] });
+    const add = await resend.contacts.create({
+      email,
+      unsubscribed: false,
+      ...(name ? { firstName: name } : {}),
+      ...(reason ? { properties: { join_reason: reason } } : {}),
+      segments: [{ id: cfg.segmentId }]
+    });
     if (add.error) {
       // Two sign-ups racing for the same address: the other one won, so this one is a duplicate.
       if (add.error.statusCode === 409) return "already";
@@ -76,7 +90,7 @@ export async function joinWaitlist(cfg: WaitlistConfig, email: string): Promise<
   }
 
   // 3. Send the welcome email.
-  const sent = await sendWelcome(cfg, email, rejoined);
+  const sent = await sendWelcome(cfg, email, name, rejoined);
   if (!sent) {
     // Don't keep someone on the list who never heard from us. They can simply try again.
     if (created) {
@@ -88,9 +102,9 @@ export async function joinWaitlist(cfg: WaitlistConfig, email: string): Promise<
   return "joined";
 }
 
-async function sendWelcome(cfg: WaitlistConfig, email: string, rejoined: boolean): Promise<boolean> {
+async function sendWelcome(cfg: WaitlistConfig, email: string, name: string, rejoined: boolean): Promise<boolean> {
   const unsub = unsubscribeUrl(cfg, email);
-  const props = { siteUrl: SITE_URL, appUrl: APP_URL, unsubscribeUrl: unsub };
+  const props = { siteUrl: SITE_URL, appUrl: APP_URL, unsubscribeUrl: unsub, name };
   const html = await render(<WaitlistWelcome {...props} />);
   const { error } = await client(cfg.resendKey).emails.send(
     {
@@ -109,6 +123,9 @@ async function sendWelcome(cfg: WaitlistConfig, email: string, rejoined: boolean
     { idempotencyKey: `ios-waitlist-welcome/${sha256(email).slice(0, 40)}${rejoined ? `/r${new Date().toISOString().slice(0, 10)}` : ""}` }
   );
   if (error) {
+    // Same key, different details within 24 hours: a welcome email already went
+    // out to this address, so don't send another and don't treat it as a failure.
+    if (error.name === "invalid_idempotent_request") return true;
     log("welcome email", error);
     return false;
   }

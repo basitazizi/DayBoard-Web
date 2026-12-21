@@ -9,8 +9,27 @@ export const emailSchema = z
   .max(254, "That email address is too long.")
   .pipe(z.email({ message: "Enter a full email address, like name@example.com." }));
 
+// No control characters, angle brackets or links in the free-text fields.
+const plain = (s: string) => !/[\u0000-\u001f\u007f<>]|https?:\/\//i.test(s);
+
+export const nameSchema = z
+  .string()
+  .trim()
+  .max(50, "Keep your name under 50 characters.")
+  .refine(plain, "Use letters, spaces and simple punctuation in your name.");
+
+export const reasonSchema = z
+  .string()
+  .trim()
+  .max(280, "Keep it under 280 characters.")
+  .refine((s) => plain(s.replace(/\n/g, " ")), "Leave out links and special characters.");
+
 export const waitlistSchema = z.object({
   email: emailSchema,
+  /** Optional. Used to greet them by name. */
+  name: nameSchema.optional().default(""),
+  /** Optional. Why they're joining, for the owner to read in Resend. */
+  reason: reasonSchema.optional().default(""),
   /** Empty when Turnstile isn't configured. The server decides whether it's required. */
   turnstileToken: z.string().max(2048).optional().default(""),
   /** Honeypot: people never see or fill this field. */

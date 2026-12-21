@@ -86,8 +86,9 @@ export default function PrivacyPage() {
 
       <h2 id="waitlist">The iOS waitlist</h2>
       <p>
-        If you join the waitlist at getdayboard.app, we keep your email address and the date you joined. Nothing else: no name, no account. We use it
-        only to email you about the DayBoard iPhone app: a welcome email when you join, an invitation when the TestFlight beta opens, and a note when
+        If you join the waitlist at getdayboard.app, we keep your email address and the date you joined, plus your first name and your reason for joining if you choose to give them. No account is
+        created. We use your name only to greet you, and your reason only to understand what people want from the iPhone app. We use your
+        email only to write to you about the DayBoard iPhone app: a welcome email when you join, an invitation when the TestFlight beta opens, and a note when
         DayBoard is on the App Store. We don&rsquo;t sell it or share it with anyone else.
       </p>
       <p>
