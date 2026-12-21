@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 const PATHS = [
-  "", "/features", "/android", "/ios", "/web-app", "/ios-waitlist", "/about", "/technology", "/support", "/faq", "/contact",
+  "", "/features", "/android", "/ios", "/web-app", "/waitlist", "/about", "/technology", "/support", "/faq", "/contact",
   "/privacy-security", "/privacy", "/terms", "/data-deletion", "/cookies"
 ];
 

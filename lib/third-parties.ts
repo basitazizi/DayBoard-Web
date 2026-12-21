@@ -7,6 +7,12 @@ export type ThirdParty = { name: string; use: string; terms?: string; privacy: s
 
 export const THIRD_PARTIES: readonly ThirdParty[] = [
   { name: "Supabase", use: "Stores accounts and data for signed-in users", terms: "https://supabase.com/terms", privacy: "https://supabase.com/privacy" },
+  {
+    name: "Resend",
+    use: "Keeps the iOS waitlist and sends its emails",
+    terms: "https://resend.com/legal/terms-of-service",
+    privacy: "https://resend.com/legal/privacy-policy"
+  },
   { name: "Vercel", use: "Hosts the website and the web app", terms: "https://vercel.com/legal/terms", privacy: "https://vercel.com/legal/privacy-policy" },
   {
     name: "Anthropic",
@@ -16,7 +22,7 @@ export const THIRD_PARTIES: readonly ThirdParty[] = [
   },
   {
     name: "Cloudflare Turnstile",
-    use: "Tells people from bots at email sign-up and on the iOS waitlist",
+    use: "Tells people from bots at email sign-up, and on the iOS waitlist when switched on",
     terms: "https://www.cloudflare.com/website-terms/",
     privacy: "https://www.cloudflare.com/turnstile-privacy-policy/"
   },

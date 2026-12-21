@@ -27,7 +27,7 @@ const ROWS = [
     statusColor: "text-silver",
     text: "Native app with widgets, Live Activities and Smart Scan. Not on the App Store yet.",
     more: "/ios",
-    action: { href: "/ios-waitlist", label: "Join iOS Waitlist", primary: false, external: false }
+    action: { href: "/waitlist", label: "Join iOS Waitlist", primary: false, external: false }
   }
 ] as const;
 

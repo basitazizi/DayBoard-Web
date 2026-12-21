@@ -38,7 +38,8 @@ export default function DataDeletionPage() {
 
       <h2>Your iOS waitlist entry</h2>
       <p>
-        Every waitlist email has a link to remove yourself, which deletes your entry. Or email us from the address you used and we will delete it.
+        Every waitlist email has an unsubscribe link, which stops all waitlist emails straight away. To have your entry deleted entirely, email us from
+        the address you used and we will delete it.
       </p>
 
       <p>

@@ -41,8 +41,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      { source: "/screens/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }
+      { source: "/screens/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Email clients load the logo from their own servers or apps, so it must be readable cross-origin.
+      {
+        source: "/email/:path*",
+        headers: [
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+          { key: "Cache-Control", value: "public, max-age=86400" }
+        ]
+      },
+      // Unsubscribe pages are personal links: keep them out of search and caches.
+      { source: "/waitlist/unsubscribe", headers: [{ key: "X-Robots-Tag", value: "noindex" }, { key: "Cache-Control", value: "no-store" }] }
     ];
+  },
+  async redirects() {
+    return [{ source: "/ios-waitlist", destination: "/waitlist", permanent: true }];
   }
 };
 

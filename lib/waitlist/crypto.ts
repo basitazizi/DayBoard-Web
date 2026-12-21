@@ -1,12 +1,26 @@
 import "server-only";
-import { createHash, createHmac, randomBytes } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
-export const hmac = (secret: string, s: string) => createHmac("sha256", secret).update(s).digest("hex");
-export const newToken = () => randomBytes(32).toString("base64url");
 
-/** Stable per email, so every email's remove link keeps working. */
-export const removeTokenFor = (secret: string, email: string) => hmac(secret, `remove:${email}`).slice(0, 43);
+const sign = (secret: string, email: string) => createHmac("sha256", secret).update(`unsubscribe:${email}`).digest("base64url").slice(0, 32);
 
-/** Tokens we issue are 43 url-safe characters. Reject anything else before touching the database. */
-export const isTokenShape = (t: unknown): t is string => typeof t === "string" && /^[A-Za-z0-9_-]{43}$/.test(t);
+/** Query string for a personal unsubscribe link: ?e=<email, base64url>&t=<signature>. Never expires. */
+export function unsubscribeParams(secret: string, email: string) {
+  return new URLSearchParams({ e: Buffer.from(email, "utf8").toString("base64url"), t: sign(secret, email) }).toString();
+}
+
+/** Returns the email if the link is genuine, otherwise null. */
+export function verifyUnsubscribe(secret: string, e: unknown, t: unknown): string | null {
+  if (typeof e !== "string" || typeof t !== "string" || e.length > 400 || !/^[A-Za-z0-9_-]{32}$/.test(t)) return null;
+  let email: string;
+  try {
+    email = Buffer.from(e, "base64url").toString("utf8");
+  } catch {
+    return null;
+  }
+  if (!email.includes("@") || email.length > 254) return null;
+  const want = Buffer.from(sign(secret, email));
+  const got = Buffer.from(t);
+  return want.length === got.length && timingSafeEqual(want, got) ? email : null;
+}

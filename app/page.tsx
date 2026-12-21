@@ -69,7 +69,7 @@ export default function HomePage() {
                 <a href="#get" className="btn btn-primary">
                   Get DayBoard
                 </a>
-                <Link href="/ios-waitlist" className="btn btn-secondary">
+                <Link href="/waitlist" className="btn btn-secondary">
                   Join iOS Waitlist
                 </Link>
               </div>
@@ -206,7 +206,7 @@ export default function HomePage() {
             with Apple.
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
-            <Link href="/ios-waitlist" className="btn btn-primary">
+            <Link href="/waitlist" className="btn btn-primary">
               Join iOS Waitlist
             </Link>
             <Link href="/ios" className="btn btn-secondary">
@@ -279,7 +279,7 @@ export default function HomePage() {
           <a href={PLAY_URL} className="btn btn-secondary">
             Get it on Google Play
           </a>
-          <Link href="/ios-waitlist" className="btn btn-secondary">
+          <Link href="/waitlist" className="btn btn-secondary">
             Join iOS Waitlist
           </Link>
         </div>

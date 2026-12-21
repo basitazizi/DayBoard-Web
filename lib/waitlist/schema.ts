@@ -1,26 +1,22 @@
 import { z } from "zod";
 
 // Shared by the form (for instant feedback) and the server (the check that counts).
-const noControl = (s: string) => !/[\u0000-\u001f\u007f<>]/.test(s);
+export const emailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(1, "Enter your email address.")
+  .max(254, "That email address is too long.")
+  .pipe(z.email({ message: "Enter a full email address, like name@example.com." }));
 
 export const waitlistSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .max(254, "That email address is too long.")
-    .pipe(z.email({ message: "Enter a valid email address, like name@example.com." })),
-  firstName: z
-    .string()
-    .trim()
-    .max(50, "Keep your first name under 50 characters.")
-    .refine(noControl, "Use letters, spaces and simple punctuation.")
-    .optional()
-    .default(""),
-  consent: z.literal(true, { message: "Tick the box so we can email you about the beta." }),
-  turnstileToken: z.string().min(1, "Complete the security check.").max(2048),
+  email: emailSchema,
+  /** Empty when Turnstile isn't configured. The server decides whether it's required. */
+  turnstileToken: z.string().max(2048).optional().default(""),
   /** Honeypot: people never see or fill this field. */
-  company: z.string().max(0).optional().default("")
+  company: z.string().max(200).optional().default(""),
+  /** Milliseconds the form was open before sending. Bots tend to post instantly. */
+  elapsed: z.number().int().min(0).max(86_400_000).optional().default(0)
 });
 
 export type WaitlistInput = z.input<typeof waitlistSchema>;

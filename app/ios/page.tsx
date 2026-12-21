@@ -31,7 +31,7 @@ export default function IosPage() {
           TestFlight beta opens.
         </p>
         <div className="mt-8 flex flex-wrap gap-2.5">
-          <Link href="/ios-waitlist" className="btn btn-primary">
+          <Link href="/waitlist" className="btn btn-primary">
             Join iOS Waitlist
           </Link>
           <a href="https://dayboard.dev" className="btn btn-secondary">

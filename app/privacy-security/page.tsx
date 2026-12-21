@@ -17,7 +17,7 @@ const POINTS = [
   ["Your Canvas link stays private", "It works like a password, so it’s stored on the server and never shown again. Disconnect it any time."],
   ["Scans stay on your iPhone", "Smart Scan reads photos on the device with Apple’s Vision framework. The photo isn’t uploaded."],
   ["The assistant only when you ask", "Nothing is sent to the AI provider unless you’re signed in and ask an open question or add from a photo."],
-  ["Bots kept out", "Email sign-up and the iOS waitlist use Cloudflare Turnstile to tell people from bots."],
+  ["Bots kept out", "Email sign-up uses Cloudflare Turnstile to tell people from bots. The iOS waitlist uses hidden checks and rate limits."],
   ["Leave whenever you like", "Download a backup, or delete your account and everything in it from Settings, straight away."]
 ] as const;
 

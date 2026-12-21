@@ -56,8 +56,8 @@ export function SiteHeader() {
             Open DayBoard
           </a>
           <Link
-            href="/ios-waitlist"
-            aria-current={pathname === "/ios-waitlist" ? "page" : undefined}
+            href="/waitlist"
+            aria-current={pathname === "/waitlist" ? "page" : undefined}
             className="flex h-9 items-center rounded-[11px] bg-white px-3 text-[13px] font-medium text-black shadow-[inset_0_-1px_0_#c0c0c0] transition-transform active:scale-[0.97] md:h-10 md:rounded-xl md:px-4 md:text-sm"
           >
             Join iOS Waitlist

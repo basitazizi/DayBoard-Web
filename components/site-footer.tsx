@@ -40,7 +40,7 @@ export function SiteFooter() {
             <h2 className="pb-1 font-medium text-white">Stay connected</h2>
             <ul>
               <li>
-                <Link href="/ios-waitlist" className="block py-1.5 text-mute-2 transition-colors hover:text-white">
+                <Link href="/waitlist" className="block py-1.5 text-mute-2 transition-colors hover:text-white">
                   iOS waitlist
                 </Link>
               </li>

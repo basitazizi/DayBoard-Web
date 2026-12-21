@@ -18,6 +18,8 @@ export default defineConfig({
     command: "npm run build && npx next start -p 3100",
     url: "http://localhost:3100",
     reuseExistingServer: true,
-    timeout: 240_000
+    timeout: 240_000,
+    // The suite never talks to Resend: the waitlist stays closed unless a run opts in on purpose.
+    env: { WAITLIST_ENABLED: process.env.E2E_WAITLIST_ENABLED ?? "false", WAITLIST_PREVIEW: "true" }
   }
 });

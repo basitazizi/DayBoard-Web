@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const PAGES = [
-  "/", "/features", "/android", "/ios", "/web-app", "/ios-waitlist", "/about", "/technology", "/support", "/faq", "/contact",
+  "/", "/features", "/android", "/ios", "/web-app", "/waitlist", "/about", "/technology", "/support", "/faq", "/contact",
   "/privacy-security", "/privacy", "/terms", "/data-deletion", "/cookies"
 ];
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1440];
@@ -134,22 +134,59 @@ test.describe("demos use sample data only", () => {
   });
 });
 
-test.describe("iOS waitlist stays closed", () => {
+test.describe("iOS waitlist (closed in tests: nothing reaches Resend)", () => {
   test("the API refuses sign-ups while the waitlist is off", async ({ request }) => {
-    const res = await request.post("/api/waitlist", { data: { email: "a@example.com", consent: true, turnstileToken: "x" } });
+    const res = await request.post("/api/waitlist", { data: { email: "delivered@resend.dev" } });
     expect(res.status()).toBe(503);
   });
 
-  test("confirm and remove links change nothing on GET", async ({ request }) => {
-    const res = await request.get("/ios-waitlist/confirm?token=" + "a".repeat(43));
-    expect(res.status()).toBe(200);
-    expect(await res.text()).toContain("Confirm your email.");
+  test("the old address redirects to /waitlist", async ({ request }) => {
+    const res = await request.get("/ios-waitlist", { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers()["location"]).toBe("/waitlist");
+  });
+
+  test("every Join iOS Waitlist link goes to /waitlist", async ({ page }) => {
+    for (const path of ["/", "/ios", "/support"]) {
+      await page.goto(path);
+      const hrefs = await page.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      expect(hrefs.filter((h) => h?.includes("ios-waitlist"))).toEqual([]);
+    }
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Join iOS Waitlist" }).first()).toHaveAttribute("href", "/waitlist");
+  });
+
+  test("the form checks the email before sending", async ({ page }) => {
+    await page.goto("/waitlist");
+    const email = page.getByLabel("Email");
+    await email.fill("alex@school");
+    await page.getByRole("button", { name: "Join the waitlist" }).click();
+    await expect(page.locator("form [role=alert]")).toContainText("Enter a full email address");
+    await expect(email).toHaveAttribute("aria-invalid", "true");
+    await expect(email).toBeFocused();
+  });
+
+  test("the preview shows the confirmation screen", async ({ page }) => {
+    await page.goto("/waitlist");
+    await page.getByLabel("Email").fill("alex@example.com");
+    await page.getByRole("button", { name: "Join the waitlist" }).click();
+    await expect(page.getByRole("heading", { name: "You’re on the list." })).toBeFocused();
+    await page.getByRole("button", { name: "Use a different email" }).click();
+    await expect(page.getByLabel("Email")).toBeVisible();
+  });
+
+  test("a forged unsubscribe link is refused and GET changes nothing", async ({ request }) => {
+    const page = await request.get("/waitlist/unsubscribe?e=YUBleGFtcGxlLmNvbQ&t=" + "a".repeat(32));
+    expect(page.status()).toBe(200);
+    expect(await page.text()).toContain("This link doesn’t work.");
+    expect((await request.get("/api/waitlist/unsubscribe")).status()).toBe(405);
   });
 
   test("no secrets in the page source", async ({ page }) => {
-    await page.goto("/ios-waitlist");
+    await page.goto("/waitlist");
     const html = await page.content();
-    for (const s of ["SECRET", "service_role", "RESEND_API_KEY", "sb_secret"]) expect(html).not.toContain(s);
+    for (const s of ["SECRET", "service_role", "RESEND_API_KEY", "RESEND_WAITLIST_SEGMENT_ID"]) expect(html).not.toContain(s);
+    expect(html).not.toMatch(/re_[A-Za-z0-9]{8,}_/);
   });
 });
 

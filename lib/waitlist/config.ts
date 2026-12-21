@@ -3,34 +3,34 @@ import "server-only";
 /**
  * Server-only waitlist settings. Every secret is read here and nowhere else, and nothing here is
  * ever sent to the browser. The waitlist stays closed unless WAITLIST_ENABLED is exactly "true"
- * and every required secret is present.
+ * and every required value is present.
  */
-export const CONSENT_VERSION = "2026-12-21";
-export const CONSENT_TEXT = "Email me about the DayBoard iPhone beta and launch. Nothing else. I can unsubscribe from any email.";
-
-type Config = {
-  supabaseUrl: string;
-  supabaseSecretKey: string;
-  turnstileSecret: string;
-  hashSecret: string;
+export type WaitlistConfig = {
   resendKey: string;
+  segmentId: string;
   fromEmail: string;
+  signingSecret: string;
+  /** Optional. Both Turnstile keys must be set for the check to be used. */
+  turnstileSecret: string | null;
 };
 
-export function waitlistConfig(): Config | null {
+export function waitlistConfig(): WaitlistConfig | null {
   if (process.env.WAITLIST_ENABLED !== "true") return null;
-  const c = {
-    supabaseUrl: process.env.WAITLIST_SUPABASE_URL ?? "",
-    supabaseSecretKey: process.env.WAITLIST_SUPABASE_SECRET_KEY ?? "",
-    turnstileSecret: process.env.TURNSTILE_SECRET_KEY ?? "",
-    hashSecret: process.env.WAITLIST_HASH_SECRET ?? "",
-    resendKey: process.env.RESEND_API_KEY ?? "",
-    fromEmail: process.env.WAITLIST_FROM_EMAIL ?? ""
-  };
-  if (Object.values(c).some((v) => !v) || c.hashSecret.length < 32) return null;
-  return c;
+  const resendKey = process.env.RESEND_API_KEY ?? "";
+  const segmentId = process.env.RESEND_WAITLIST_SEGMENT_ID ?? "";
+  const fromEmail = process.env.WAITLIST_FROM_EMAIL ?? "";
+  const signingSecret = process.env.WAITLIST_SIGNING_SECRET ?? "";
+  if (!resendKey || !segmentId || !fromEmail || signingSecret.length < 32) return null;
+  return { resendKey, segmentId, fromEmail, signingSecret, turnstileSecret: turnstileKeys()?.secret ?? null };
 }
 
-export function isWaitlistOpen() {
-  return waitlistConfig() !== null && Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+function turnstileKeys() {
+  const site = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const secret = process.env.TURNSTILE_SECRET_KEY ?? "";
+  return site && secret ? { site, secret } : null;
 }
+
+/** Public Turnstile site key, only when the server also holds the secret. */
+export const turnstileSiteKey = () => turnstileKeys()?.site ?? null;
+
+export const isWaitlistOpen = () => waitlistConfig() !== null;

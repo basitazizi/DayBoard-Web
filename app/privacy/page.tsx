@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         the web, your browser&rsquo;s own speech recognition turns speech into text; depending on your browser, the audio may be processed by its maker.
         DayBoard never records or stores audio.
       </p>
-      <p>When the iOS waitlist opens, the email service that sends its emails will be added here.</p>
+      <p>The iOS waitlist is kept by Resend, which also sends its emails. See &ldquo;The iOS waitlist&rdquo; below.</p>
 
       <h2>Smart Scan on iPhone</h2>
       <p>
@@ -84,11 +84,19 @@ export default function PrivacyPage() {
         on your Home Screen and Lock Screen; they are drawn on the device from data DayBoard already has.
       </p>
 
-      <h2>The iOS waitlist</h2>
+      <h2 id="waitlist">The iOS waitlist</h2>
       <p>
-        If you join the waitlist, we keep your email address, your first name if you give one, when you agreed, and the wording you agreed to. We use them
-        only to email you about the DayBoard iPhone beta and launch. Every email has an unsubscribe link, and you can ask us to delete your entry at any
-        time. To limit abuse, we also keep a one-way scrambled form of the network address that submitted the form, for a short time.
+        If you join the waitlist at getdayboard.app, we keep your email address and the date you joined. Nothing else: no name, no account. We use it
+        only to email you about the DayBoard iPhone app: a welcome email when you join, an invitation when the TestFlight beta opens, and a note when
+        DayBoard is on the App Store. We don&rsquo;t sell it or share it with anyone else.
+      </p>
+      <p>
+        The list is stored with Resend, the email service that sends these emails, and is separate from DayBoard accounts. To stop abuse, the sign-up
+        form briefly counts attempts from each network address in the server&rsquo;s memory; the address is not stored with your entry.
+      </p>
+      <p>
+        Every email has an unsubscribe link. After you unsubscribe, we keep only a record that the address unsubscribed, so it isn&rsquo;t emailed
+        again. To have your entry deleted entirely, see <Link href="/data-deletion">Data deletion</Link>.
       </p>
 
       <h2>This website</h2>

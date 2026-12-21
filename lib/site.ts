@@ -3,8 +3,8 @@
  * Anything marked "confirm" is still waiting on the owner before launch (see docs/LAUNCH_CHECKLIST.md).
  */
 
-/** Where this marketing site lives. Confirmed by the owner: www.dayboard.dev (dayboard.dev itself stays the app). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dayboard.dev").replace(/\/$/, "");
+/** Where this marketing site lives: getdayboard.app. dayboard.dev stays the app. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://getdayboard.app").replace(/\/$/, "");
 
 /** The DayBoard web app. This site only links to it and never changes it. */
 export const APP_URL = "https://dayboard.dev";

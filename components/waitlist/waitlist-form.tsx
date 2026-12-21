@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
-import { waitlistSchema } from "@/lib/waitlist/schema";
+import { useEffect, useId, useRef, useState } from "react";
+import { APP_URL } from "@/lib/site";
+import { emailSchema } from "@/lib/waitlist/schema";
 import { Turnstile } from "./turnstile";
 
 type View = "idle" | "sending" | "success" | "error";
@@ -11,36 +12,47 @@ type View = "idle" | "sending" | "success" | "error";
  * mode "live": posts to /api/waitlist (only rendered when the server says the waitlist is open).
  * mode "preview": for local review only. Nothing leaves the browser; success is simulated.
  */
-export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; siteKey?: string }) {
+export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; siteKey?: string | null }) {
   const [view, setView] = useState<View>("idle");
   const [message, setMessage] = useState("");
-  const [token, setToken] = useState(mode === "preview" ? "preview" : "");
+  const [joined, setJoined] = useState("");
+  const [token, setToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
+  const openedAt = useRef(0);
   const emailRef = useRef<HTMLInputElement>(null);
-  const ids = { email: useId(), name: useId(), consent: useId(), err: useId() };
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const ids = { email: useId(), err: useId(), fine: useId() };
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+
+  useEffect(() => {
+    if (view === "success") headingRef.current?.focus();
+  }, [view]);
+
+  function fail(msg: string) {
+    setView("error");
+    setMessage(msg);
+    emailRef.current?.focus();
+  }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (view === "sending") return;
     const fd = new FormData(e.currentTarget);
-    const input = {
-      email: String(fd.get("email") ?? ""),
-      firstName: String(fd.get("firstName") ?? ""),
-      consent: fd.get("consent") === "on",
-      turnstileToken: token,
-      company: String(fd.get("company") ?? "")
-    };
-    const check = waitlistSchema.safeParse(input);
-    if (!check.success) {
-      setView("error");
-      setMessage(check.error.issues[0]?.message ?? "Check the form and try again.");
-      emailRef.current?.focus();
-      return;
-    }
+    const check = emailSchema.safeParse(String(fd.get("email") ?? ""));
+    if (!check.success) return fail(check.error.issues[0]?.message ?? "Enter a full email address, like name@example.com.");
+    if (mode === "live" && siteKey && !token) return fail("One moment: the security check is still loading. Try again in a second.");
+
     setView("sending");
     setMessage("");
 
     if (mode === "preview") {
-      window.setTimeout(() => setView("success"), 900);
+      window.setTimeout(() => {
+        setJoined(check.data);
+        setView("success");
+      }, 900);
       return;
     }
 
@@ -48,79 +60,131 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(input)
+        body: JSON.stringify({
+          email: check.data,
+          turnstileToken: token,
+          company: String(fd.get("company") ?? ""),
+          elapsed: Math.max(0, Date.now() - openedAt.current)
+        })
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
       if (res.ok && data.ok) {
+        setJoined(check.data);
         setView("success");
       } else {
-        setView("error");
-        setMessage(data.message ?? "Something went wrong. Please try again.");
+        fail(data.message ?? "Something went wrong on our side, and nothing was saved. Please try again.");
         setResetKey((k) => k + 1);
       }
     } catch {
-      setView("error");
-      setMessage("You seem to be offline. Check your connection and try again.");
+      fail("You seem to be offline. Check your connection and try again.");
       setResetKey((k) => k + 1);
     }
   }
 
   if (view === "success") {
     return (
-      <div role="status" className="fade-in mt-10 max-w-[520px] rounded-[20px] border border-line bg-[#0b0b0b] p-7">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="3" />
-          <path d="M3.5 7l8.5 6 8.5-6" />
-        </svg>
-        <h2 className="mt-3.5 text-[28px] font-medium tracking-[-0.03em] text-white">Check your inbox.</h2>
+      <div role="status" className="fade-in mt-9 max-w-[520px] rounded-[22px] border border-line bg-[#0a0a0a] p-6 sm:p-7">
+        <span className="pop flex size-11 items-center justify-center rounded-full bg-[rgba(93,212,138,.12)]" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+        </span>
+        <h2 ref={headingRef} tabIndex={-1} className="mt-[18px] text-[30px] font-medium tracking-[-0.035em] text-white focus:outline-none">
+          You&rsquo;re on the list.
+        </h2>
         <p className="mt-2.5 leading-relaxed text-mute">
-          If that address can join the list, we&rsquo;ve sent a link to confirm it. You&rsquo;re not on the list until you click it. The link expires in 24
-          hours.
+          {mode === "preview" ? (
+            <>Preview only: nothing was sent or saved.</>
+          ) : (
+            <>
+              We&rsquo;ve sent a welcome email to <b className="break-all font-medium text-white">{joined}</b>. If it&rsquo;s not there in a few
+              minutes, check Promotions or Spam.
+            </>
+          )}
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setView("idle");
-            setResetKey((k) => k + 1);
-          }}
-          className="text-link mt-4 text-[15px] text-white"
-        >
-          Use a different email
-        </button>
+        <ol className="mt-[22px] grid gap-3.5 border-t border-[#1f1f1f] pt-5 text-[15px] leading-normal text-mute">
+          <li className="grid grid-cols-[22px_1fr] gap-3">
+            <span aria-hidden="true" className="mt-px flex size-[22px] items-center justify-center rounded-full bg-green text-xs text-black">
+              ✓
+            </span>
+            <span>
+              <strong className="font-medium text-white">Joined the waitlist</strong>, today
+            </span>
+          </li>
+          <li className="grid grid-cols-[22px_1fr] gap-3">
+            <span aria-hidden="true" className="mt-px flex size-[22px] items-center justify-center rounded-full border border-line-strong text-xs text-silver">
+              2
+            </span>
+            <span>
+              <strong className="font-medium text-white">TestFlight beta</strong>, we&rsquo;ll email your invitation
+            </span>
+          </li>
+          <li className="grid grid-cols-[22px_1fr] gap-3">
+            <span aria-hidden="true" className="mt-px flex size-[22px] items-center justify-center rounded-full border border-line-strong text-xs text-silver">
+              3
+            </span>
+            <span>
+              <strong className="font-medium text-white">App Store launch</strong>, one last email
+            </span>
+          </li>
+        </ol>
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a href={APP_URL} className="btn btn-secondary">
+            Explore DayBoard on the web
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setView("idle");
+              setResetKey((k) => k + 1);
+              openedAt.current = Date.now();
+            }}
+            className="text-link text-[15px] text-mute"
+          >
+            Use a different email
+          </button>
+        </div>
       </div>
     );
   }
 
   const invalid = view === "error";
-  const fieldClass =
-    "h-[52px] w-full rounded-[14px] border bg-[#0b0b0b] px-4 text-base text-white placeholder:text-[#6e6e73] transition-[border-color,box-shadow] focus:border-silver focus:shadow-[0_0_0_3px_rgba(192,192,192,.18)] focus:outline-none";
+  const sending = view === "sending";
 
   return (
-    <form onSubmit={submit} noValidate className="mt-8 max-w-[520px] md:mt-10" aria-describedby={ids.err}>
-      <div className="grid gap-3">
-        <label htmlFor={ids.email} className="grid gap-2 text-sm text-silver">
-          <span>Email</span>
-          <input
-            ref={emailRef}
-            id={ids.email}
-            name="email"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            spellCheck={false}
-            required
-            maxLength={254}
-            placeholder="you@school.edu"
-            aria-invalid={invalid}
-            className={`${fieldClass} ${invalid ? "border-rose" : "border-[#2a2a2a]"}`}
-          />
-        </label>
-        <label htmlFor={ids.name} className="grid gap-2 text-sm text-silver">
-          <span>
-            First name <span className="text-[#8a8a8e]">(optional)</span>
-          </span>
-          <input id={ids.name} name="firstName" type="text" autoComplete="given-name" maxLength={50} className={`${fieldClass} border-[#2a2a2a]`} />
-        </label>
+    <form onSubmit={submit} noValidate className="mt-9 max-w-[520px]">
+      <label htmlFor={ids.email} className="mb-2 block text-sm text-silver">
+        Email
+      </label>
+      <div className="flex flex-col gap-2.5 sm:flex-row">
+        <input
+          ref={emailRef}
+          id={ids.email}
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+          maxLength={254}
+          placeholder="you@school.edu"
+          readOnly={sending}
+          aria-invalid={invalid}
+          aria-describedby={`${ids.err} ${ids.fine}`}
+          onInput={() => invalid && (setView("idle"), setMessage(""))}
+          className={`h-[54px] w-full min-w-0 flex-1 rounded-[14px] border bg-[#0b0b0b] px-4 text-base text-white transition-[border-color,box-shadow] placeholder:text-[#6e6e73] focus:border-silver focus:shadow-[0_0_0_3px_rgba(192,192,192,.18)] focus:outline-none read-only:opacity-70 ${
+            invalid ? "border-rose" : "border-[#2a2a2a]"
+          }`}
+        />
+        <button type="submit" disabled={sending} aria-disabled={sending} className="btn btn-primary h-[54px] shrink-0">
+          {sending && (
+            <svg className="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 9 9" />
+            </svg>
+          )}
+          {sending ? "Joining…" : "Join the waitlist"}
+        </button>
       </div>
 
       {/* Honeypot, hidden from people and screen readers. */}
@@ -131,39 +195,29 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
         </label>
       </div>
 
-      <label htmlFor={ids.consent} className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-mute">
-        <input id={ids.consent} name="consent" type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-white" />
-        <span>
-          Email me about the DayBoard iPhone beta and launch. Nothing else. I can unsubscribe from any email. See the{" "}
-          <Link href="/privacy" className="text-white underline underline-offset-[3px]">
-            Privacy Policy
-          </Link>
-          .
-        </span>
-      </label>
-
-      <div className="mt-5">
-        {mode === "live" && siteKey ? (
+      {mode === "live" && siteKey ? (
+        <div className="mt-3">
           <Turnstile siteKey={siteKey} onToken={setToken} resetKey={resetKey} />
-        ) : (
-          <div className="flex h-[65px] w-full max-w-[300px] items-center justify-center rounded-lg border border-dashed border-line-strong text-xs text-[#8a8a8e]">
-            Security check appears here
-          </div>
-        )}
-      </div>
+        </div>
+      ) : null}
 
-      <p id={ids.err} role="alert" className="mt-3.5 min-h-5 text-sm text-[#ff9db3]">
-        {invalid ? message : ""}
+      <p id={ids.err} role="alert" className={`flex items-start gap-2 text-sm text-[#ff9db3] ${invalid ? "mt-3" : ""}`}>
+        {invalid && (
+          <>
+            <svg className="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v5M12 16.5v.01" strokeLinecap="round" />
+            </svg>
+            {message}
+          </>
+        )}
       </p>
-
-      <button type="submit" disabled={view === "sending"} className="btn btn-primary mt-1.5 w-full sm:w-auto">
-        {view === "sending" && (
-          <svg className="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-            <path d="M12 3a9 9 0 1 0 9 9" />
-          </svg>
-        )}
-        {view === "sending" ? "Sending…" : "Join the waitlist"}
-      </button>
+      <p id={ids.fine} className="mt-3.5 text-[13.5px] leading-relaxed text-mute-2">
+        We&rsquo;ll only email you about the iPhone beta and launch. Every email has an unsubscribe link.{" "}
+        <Link href="/privacy#waitlist" className="text-white underline underline-offset-[3px]">
+          Privacy Policy
+        </Link>
+      </p>
     </form>
   );
 }

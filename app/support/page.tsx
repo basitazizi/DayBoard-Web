@@ -48,7 +48,7 @@ export default function SupportPage() {
       </p>
       <h2>The iPhone app</h2>
       <p>
-        It&rsquo;s preparing for TestFlight. <Link href="/ios-waitlist">Join the waitlist</Link> to hear when you can try it.
+        It&rsquo;s preparing for TestFlight. <Link href="/waitlist">Join the waitlist</Link> to hear when you can try it.
       </p>
     </ProsePage>
   );

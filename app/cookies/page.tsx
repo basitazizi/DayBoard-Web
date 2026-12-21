@@ -14,8 +14,8 @@ export default function CookiesPage() {
       <h2>This website</h2>
       <p>No cookies, no analytics, no tracking pixels, no advertising. The demos run in your browser and store nothing.</p>
       <p>
-        On the iOS waitlist page only, Cloudflare Turnstile runs a check to tell people from bots. Cloudflare may process technical information from your
-        browser to do this. See Cloudflare&rsquo;s own privacy policy for details.
+        The iOS waitlist form sets no cookies. If we switch on Cloudflare Turnstile there to tell people from bots, Cloudflare may process technical
+        information from your browser to do this. See Cloudflare&rsquo;s own privacy policy for details.
       </p>
 
       <h2>The DayBoard app</h2>
