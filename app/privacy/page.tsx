@@ -1,0 +1,123 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalPage } from "@/components/legal";
+import { APP_URL, COMPANY, CONTACT_EMAIL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "What DayBoard keeps, why, the services involved, and the choices you have.",
+  alternates: { canonical: "/privacy" }
+};
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage
+      title="Privacy Policy"
+      intro={
+        <p>
+          DayBoard is a planner for students, made by {COMPANY.name}. This policy covers the DayBoard web app, the Android app, the iPhone app once it is
+          available, the iOS waitlist and this website. Until this version is approved, the policy in force for the web and Android apps is the one at{" "}
+          <a href={`${APP_URL}/privacy`} className="text-link text-white">dayboard.dev/privacy</a>.
+        </p>
+      }
+    >
+      <h2>What DayBoard keeps</h2>
+      <ul>
+        <li>
+          <strong>Your account:</strong> your email address, password (stored only in scrambled form by our sign-in provider) and display name. If you sign
+          in with Google or Apple, we receive your name and email address from them, and never your password. Apple may give us a private relay address
+          instead of your real one.
+        </li>
+        <li>
+          <strong>What you add:</strong> tasks, calendar events, classes, assignments, exams, grades, habits, notes and focus sessions.
+        </li>
+        <li>
+          <strong>Your settings and profile:</strong> theme, layout, headline, pronouns, motto, birthday (month and day only) and avatar, including a photo if
+          you choose one.
+        </li>
+      </ul>
+      <p>If you use DayBoard without an account, all of this stays on your device and is never sent to us.</p>
+
+      <h2>How it is used</h2>
+      <p>
+        Only to run DayBoard for you: to show your plans, sync them between your devices, plan study sessions and answer your questions. We do not sell
+        your information, show ads, or use it to track you across other apps or websites.
+      </p>
+
+      <h2>Services that help run DayBoard</h2>
+      <ul>
+        <li><strong>Supabase</strong> stores accounts and data for signed-in users.</li>
+        <li><strong>Vercel</strong> hosts the website and the web app.</li>
+        <li>
+          <strong>Anthropic</strong> powers the full assistant. When you are signed in and ask an open question or add something from a photo, your message,
+          the photo and a summary of your schedule are sent to it to produce an answer. Simple questions and typed adds are handled on your device.
+        </li>
+        <li>
+          <strong>Your browser&rsquo;s speech recognition</strong> turns speech into text when you use voice input on the web. Depending on your browser, the
+          audio may be processed by its maker. DayBoard never records or stores audio.
+        </li>
+        <li><strong>Cloudflare Turnstile</strong> checks that a person, not a bot, is signing up with email or joining the iOS waitlist.</li>
+      </ul>
+
+      <h2>Smart Scan on iPhone</h2>
+      <p>
+        Smart Scan reads photos of timetables and syllabuses on your iPhone using Apple&rsquo;s Vision framework. The photo is not uploaded to DayBoard or
+        anyone else. Only the items you choose to add are saved, in the same way as anything you type. Names you teach Smart Scan for your classes are kept
+        only on your iPhone.
+      </p>
+
+      <h2>Importing from Canvas</h2>
+      <p>
+        If you connect Canvas, you paste your Canvas calendar feed link into DayBoard. DayBoard reads it to import assignment and exam titles, due dates and
+        times, the class name, a link back to Canvas and, if you leave it on, a short note from each description. No grades, rubrics, submissions or files.
+      </p>
+      <p>
+        The link works like a password, so it is stored securely: with an account it is kept on our server and never shown again; without one it stays on
+        your device. You can disconnect it at any time from Settings → Import from Canvas → Disconnect.
+      </p>
+
+      <h2>Notifications, widgets and Live Activities</h2>
+      <p>
+        Reminders are created on your device from your own schedule, after you allow notifications. On iPhone, widgets and Live Activities show your plans
+        on your Home Screen and Lock Screen; they are drawn on the device from data DayBoard already has.
+      </p>
+
+      <h2>The iOS waitlist</h2>
+      <p>
+        If you join the waitlist, we keep your email address, your first name if you give one, when you agreed, and the wording you agreed to. We use them
+        only to email you about the DayBoard iPhone beta and launch. Every email has an unsubscribe link, and you can ask us to delete your entry at any
+        time. To limit abuse, we also keep a one-way scrambled form of the network address that submitted the form, for a short time.
+      </p>
+
+      <h2>This website</h2>
+      <p>
+        This website has no analytics, no advertising and no tracking. It sets no cookies of its own. See <Link href="/cookies">Cookies</Link>.
+      </p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>Change or remove anything you have added, at any time.</li>
+        <li>On the web and Android, download a copy of all your data from Settings → General → Backup.</li>
+        <li>
+          Delete your account and everything in it from Settings → Profile → Delete account. Deletion is permanent and happens straight away.{" "}
+          <Link href="/data-deletion">More about deleting your data</Link>.
+        </li>
+      </ul>
+
+      <h2>Keeping it safe</h2>
+      <p>
+        Information is sent over encrypted connections. Each signed-in person can only read and change their own records. No system is perfectly secure,
+        but we work to protect what you trust us with. <Link href="/privacy-security">How DayBoard protects your data</Link>.
+      </p>
+
+      <h2>Children</h2>
+      <p>DayBoard is meant for students aged 13 and over. If you believe a child under 13 has created an account, contact us and we will delete it.</p>
+
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, the date at the top will change too. Questions or requests:</p>
+      <p>
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </p>
+    </LegalPage>
+  );
+}
