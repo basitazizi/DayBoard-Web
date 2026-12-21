@@ -87,7 +87,7 @@ export default function HomePage() {
                 className="ml-auto w-[88%] md:absolute md:left-[18.5%] md:top-0 md:ml-0 md:w-[63%]"
               />
               <AndroidFrame
-                src="/screens/and-dash-night.webp"
+                src="/screens/and-dash-light.webp"
                 alt="DayBoard for Android: Up next Chemistry and today's plan"
                 sizes="(min-width: 768px) 236px, 40vw"
                 className="absolute -bottom-3 left-0 w-[36%] max-w-[236px] md:bottom-auto md:left-[3.2%] md:top-[19.6%] md:w-[18.6%]"
