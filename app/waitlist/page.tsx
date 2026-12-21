@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { IPhoneFrame } from "@/components/devices";
 import { WaitlistForm } from "@/components/waitlist/waitlist-form";
-import { APP_URL, IOS_SCREENS, PLAY_URL } from "@/lib/site";
+import { APP_URL, IOS_PREVIEW_NOTE, IOS_SCREENS, PLAY_URL } from "@/lib/site";
 import { isWaitlistOpen, turnstileSiteKey } from "@/lib/waitlist/config";
 
 export const metadata: Metadata = {
@@ -94,13 +94,10 @@ export default function WaitlistPage() {
 
           <div className="lg:pt-2.5">
             {today ? (
-              <IPhoneFrame
-                src={today}
-                alt="DayBoard for iPhone, Today tab"
-                priority
-                sizes="(min-width: 1024px) 400px, 64vw"
-                className="mx-auto w-[64%] max-w-[318px] lg:ml-auto lg:mr-0 lg:w-full"
-              />
+              <figure className="mx-auto w-[64%] max-w-[318px] lg:ml-auto lg:mr-0 lg:w-full lg:max-w-[340px]">
+                <IPhoneFrame src={today} alt="DayBoard for iPhone Today screen: week strip, habits and coming up" priority sizes="(min-width: 1024px) 340px, 64vw" />
+                <figcaption className="mt-6 text-center text-[13px] text-mute-2">{IOS_PREVIEW_NOTE}</figcaption>
+              </figure>
             ) : (
               <dl className="hidden gap-6 border-t border-line pt-6 lg:mt-24 lg:grid">
                 {[

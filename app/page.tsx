@@ -6,7 +6,7 @@ import { CanvasDemo } from "@/components/demos/canvas-demo";
 import { HabitsDemo } from "@/components/demos/habits-demo";
 import { InsightsChart } from "@/components/demos/insights-chart";
 import { PlatformRows } from "@/components/platform-rows";
-import { APP_URL, COMPANY, DESCRIPTION, IOS_SCREENS, PLAY_URL, SITE_URL } from "@/lib/site";
+import { APP_URL, COMPANY, DESCRIPTION, IOS_PREVIEW_NOTE, IOS_SCREENS, PLAY_URL, SITE_URL } from "@/lib/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -96,6 +96,7 @@ export default function HomePage() {
                 <IPhoneFrame
                   src={iphone}
                   alt="DayBoard for iPhone, Today tab"
+                  sizes="250px"
                   className="absolute right-0 top-[10%] hidden w-[19.5%] max-w-[250px] md:block md:left-[77.4%]"
                 />
               )}
@@ -214,11 +215,24 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        {IOS_SCREENS.lockScreen && IOS_SCREENS.homeWidgets ? (
-          <div className="flex items-end justify-center gap-5">
-            <IPhoneFrame src={IOS_SCREENS.lockScreen} alt="DayBoard Live Activity on the iPhone Lock Screen" className="w-[45%] max-w-[234px]" />
-            <IPhoneFrame src={IOS_SCREENS.homeWidgets} alt="DayBoard Today widgets on the iPhone Home Screen" className="w-[45%] max-w-[234px] -translate-y-10" />
-          </div>
+        {IOS_SCREENS.welcome && IOS_SCREENS.today ? (
+          <figure>
+            <div className="flex items-start justify-center gap-[6%] sm:gap-10">
+              <IPhoneFrame
+                src={IOS_SCREENS.welcome}
+                alt="DayBoard for iPhone welcome screen: The shape of your day. Classes, tasks and habits, together."
+                sizes="(min-width: 640px) 250px, 44vw"
+                className="relative z-10 w-[44%] max-w-[250px]"
+              />
+              <IPhoneFrame
+                src={IOS_SCREENS.today}
+                alt="DayBoard for iPhone Today screen: week strip, habits and coming up"
+                sizes="(min-width: 640px) 250px, 44vw"
+                className="mt-12 w-[44%] max-w-[250px] sm:mt-16"
+              />
+            </div>
+            <figcaption className="mt-8 text-center text-[13px] text-mute-2">{IOS_PREVIEW_NOTE}</figcaption>
+          </figure>
         ) : (
           <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
             {[

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IPhoneFrame } from "@/components/devices";
 import { FeatureList, Section } from "@/components/prose-page";
-import { IOS_SCREENS, IOS_STATUS } from "@/lib/site";
+import { IOS_PREVIEW_NOTE, IOS_SCREENS, IOS_STATUS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "DayBoard for iPhone",
@@ -20,7 +20,10 @@ const FEATURES = [
 ] as const;
 
 export default function IosPage() {
-  const shots = [IOS_SCREENS.today, IOS_SCREENS.smartScan, IOS_SCREENS.lockScreen].filter((s): s is string => Boolean(s));
+  const shots = [
+    { src: IOS_SCREENS.welcome, alt: "DayBoard for iPhone welcome screen: The shape of your day" },
+    { src: IOS_SCREENS.today, alt: "DayBoard for iPhone Today screen: week strip, habits and coming up" }
+  ].filter((s): s is { src: string; alt: string } => Boolean(s.src));
   return (
     <>
       <section className="wrap pb-20 pt-16 md:pt-28">
@@ -42,13 +45,14 @@ export default function IosPage() {
 
       {shots.length > 0 && (
         <section aria-label="Screens from DayBoard for iPhone" className="wrap pb-28">
-          <ul className="grid grid-cols-2 gap-6 md:grid-cols-3">
-            {shots.map((src) => (
-              <li key={src}>
-                <IPhoneFrame src={src} alt="DayBoard for iPhone" className="mx-auto w-full max-w-[260px]" />
+          <ul className="mx-auto grid max-w-[640px] grid-cols-2 gap-[6%] sm:gap-12">
+            {shots.map((s, i) => (
+              <li key={s.src} className={i === 0 ? "relative z-10" : undefined}>
+                <IPhoneFrame src={s.src} alt={s.alt} sizes="(min-width: 640px) 280px, 44vw" className="mx-auto w-full max-w-[280px]" />
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-center text-[13px] text-mute-2">{IOS_PREVIEW_NOTE}</p>
         </section>
       )}
 

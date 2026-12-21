@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       intro={
         <p>
           DayBoard is a planner for students, made by {COMPANY.name}, the name of its independent developer ({COMPANY.name} is not a registered company). This policy covers the DayBoard web app, the Android app, the iPhone app once it is
-          available, the iOS waitlist and this website. Until this version is approved, the policy in force for the web and Android apps is the one at{" "}
+          available, the iOS waitlist and this website. The web app&rsquo;s own policy is also at{" "}
           <a href={`${APP_URL}/privacy`} className="text-link text-white">dayboard.dev/privacy</a>.
         </p>
       }

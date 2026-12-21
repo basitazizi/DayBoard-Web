@@ -41,13 +41,17 @@ export const DESCRIPTION =
  * Real iPhone screenshots, once you add them to public/screens/ios/.
  * While a value is null the site shows no iPhone screen at all, rather than a made-up one.
  */
-export const IOS_SCREENS: Record<"today" | "lockScreen" | "homeWidgets" | "smartScan", string | null> = {
-  today: null,
+export const IOS_SCREENS: Record<"today" | "welcome" | "lockScreen" | "homeWidgets" | "smartScan", string | null> = {
+  today: "/screens/ios-today.webp",
+  welcome: "/screens/ios-welcome.webp",
   lockScreen: null,
   homeWidgets: null,
   smartScan: null
 };
 
-/** Legal pages show a "draft" notice until the owner has reviewed them. */
-export const LEGAL_REVIEWED = false;
+/** Legal pages are final. Set to false to show a "draft" notice again. */
+export const LEGAL_REVIEWED = true;
 export const LEGAL_UPDATED = "December 21, 2026";
+
+/** Shown beside iPhone screenshots: the app is still before release. */
+export const IOS_PREVIEW_NOTE = "Early look at the iPhone app. The design can change at any time.";
