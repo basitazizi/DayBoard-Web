@@ -203,6 +203,23 @@ test.describe("iOS waitlist (closed in tests: nothing reaches Resend)", () => {
   });
 });
 
+test.describe("support inbox", () => {
+  test("contact pages give the support address, not a personal one", async ({ page }) => {
+    for (const path of ["/contact", "/support", "/data-deletion"]) {
+      await page.goto(path);
+      const html = await page.content();
+      expect(html).toContain("support@getdayboard.app");
+      expect(html).not.toContain("gmail.com");
+    }
+  });
+
+  test("the forwarder refuses unsigned requests", async ({ request }) => {
+    const res = await request.post("/api/support/inbound", { data: { type: "inbox.email.received", data: {} } });
+    expect([401, 503]).toContain(res.status());
+    expect((await request.get("/api/support/inbound")).status()).toBe(405);
+  });
+});
+
 test.describe("security headers", () => {
   test("are set", async ({ request }) => {
     const res = await request.get("/");

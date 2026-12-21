@@ -20,6 +20,6 @@ export default defineConfig({
     reuseExistingServer: true,
     timeout: 240_000,
     // The suite never talks to Resend: the waitlist stays closed unless a run opts in on purpose.
-    env: { WAITLIST_ENABLED: process.env.E2E_WAITLIST_ENABLED ?? "false", WAITLIST_PREVIEW: "true" }
+    env: { WAITLIST_ENABLED: process.env.E2E_WAITLIST_ENABLED ?? "false", WAITLIST_PREVIEW: "true", SUPPORT_WEBHOOK_SECRET: "whsec_dGVzdHNlY3JldHRlc3RzZWNyZXQ=", SUPPORT_FORWARD_TO: "test@example.com" }
   }
 });

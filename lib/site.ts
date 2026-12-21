@@ -19,7 +19,7 @@ export const IOS_STATUS = "Preparing for TestFlight";
 export const IOS_APP_NAME = "DayBoard: Student Planner";
 
 /** Public contact address, the same one the app's privacy page and the Play listing use. Confirm: support address. */
-export const CONTACT_EMAIL = "aziziabdulbasit35@gmail.com";
+export const CONTACT_EMAIL = "support@getdayboard.app";
 
 /**
  * Arvylin is the name of DayBoard's independent developer. It is not a registered company and holds no
