@@ -9,7 +9,7 @@ Nothing in this repository has been deployed. No DNS, database, app or iOS proje
 | 1 | Google Play URL | `PLAY_URL` | **Confirmed** by the owner (the share link's `pcampaignid` parameter is left off) |
 | 2 | Website domain | `NEXT_PUBLIC_SITE_URL` | **Confirmed**: `https://www.dayboard.dev`. dayboard.dev itself stays the app |
 | 3 | Who runs DayBoard | Terms, Privacy | **Confirmed**: Arvylin is the name of an independent developer, not a registered company, with no trademark. The site never calls it a company. Update `COMPANY.registered` in `lib/site.ts` if that changes |
-| 4 | Country whose laws govern the Terms | `COMPANY.country` | **Still needed.** The Terms show "[to be confirmed before launch]" |
+| 4 | Country whose laws govern the Terms | `COMPANY.country` | **Confirmed**: the United States. Optionally add your state (for example "the United States and the State of …") |
 | 5 | Data practices | home, Privacy & Security, Privacy | **Confirmed**: no ads, no data-sharing or data-selling agreements, data only on the device or in Supabase |
 | 6 | Price | Terms, FAQ, Privacy | **Confirmed**: free with no subscription today; optional paid features possible later. The Terms say users will be told clearly before any charge |
 | 7 | Support email | `CONTACT_EMAIL` | the address already public on dayboard.dev/privacy and the Play listing |

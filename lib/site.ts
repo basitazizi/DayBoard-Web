@@ -29,8 +29,8 @@ export const COMPANY = {
   name: "Arvylin",
   url: "https://arvylin.com",
   registered: false,
-  /** Country whose laws govern the Terms. Confirm with the owner; left empty on purpose. */
-  country: ""
+  /** Country whose laws govern the Terms, confirmed by the owner. Add the US state here if one is chosen. */
+  country: "the United States"
 };
 
 export const TAGLINE = "Your day. In focus.";
