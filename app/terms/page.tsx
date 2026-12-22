@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal";
 import { ThirdPartyLinks } from "@/components/third-party-links";
-import { COMPANY, CONTACT_EMAIL } from "@/lib/site";
+import { COMPANY, CONTACT_EMAIL, PRIVACY_UPDATED } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -16,6 +16,7 @@ const TBC = "[to be confirmed before launch]";
 export default function TermsPage() {
   return (
     <LegalPage
+      updated={PRIVACY_UPDATED}
       title="Terms of Service"
       intro={
         <p>

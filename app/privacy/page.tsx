@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal";
 import { ThirdPartyLinks } from "@/components/third-party-links";
-import { APP_URL, COMPANY, CONTACT_EMAIL } from "@/lib/site";
+import { APP_URL, COMPANY, CONTACT_EMAIL, PRIVACY_UPDATED } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -14,10 +14,10 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
+      updated={PRIVACY_UPDATED}
       intro={
         <p>
-          DayBoard is a planner for students, made by {COMPANY.name}, the name of its independent developer ({COMPANY.name} is not a registered company). This policy covers the DayBoard web app, the Android app, the iPhone app once it is
-          available, the iOS waitlist and this website. The web app&rsquo;s own policy is also at{" "}
+          DayBoard is a planner for students, made by {COMPANY.name}, the name of its independent developer ({COMPANY.name} is not a registered company). It applies to the DayBoard website, the DayBoard Android app and the DayBoard iPhone app. The web app&rsquo;s own policy is also at{" "}
           <a href={`${APP_URL}/privacy`} className="text-link text-white">dayboard.dev/privacy</a>.
         </p>
       }
@@ -26,8 +26,9 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Your account:</strong> your email address, password (stored only in scrambled form by our sign-in provider) and display name. If you sign
-          in with Google or Apple, we receive your name and email address from them, and never your password. Apple may give us a private relay address
-          instead of your real one.
+          in with Google, we receive your name and email address from Google, and never your password. If you sign in with Apple, we receive your name,
+          if you choose to share it, and either your email address or a private relay address that Apple creates for you. DayBoard never sees your Apple
+          Account password.
         </li>
         <li>
           <strong>What you add:</strong> tasks, calendar events, classes, assignments, exams, grades, habits, notes and focus sessions.
@@ -54,19 +55,36 @@ export default function PrivacyPage() {
       </p>
       <ThirdPartyLinks />
       <p>
-        When you are signed in and ask the assistant an open question or add something from a photo, your message, the photo and a summary of your
-        schedule are sent to Anthropic to produce an answer. Simple questions and typed adds are handled on your device. When you use voice input on
+        In the web and Android apps, when you are signed in and ask the assistant an open question or add something from a photo, your message, the
+        photo and a summary of your schedule are sent to Anthropic to produce an answer. Simple questions and typed adds are handled on your device. When you use voice input on
         the web, your browser&rsquo;s own speech recognition turns speech into text; depending on your browser, the audio may be processed by its maker.
         DayBoard never records or stores audio.
       </p>
+      <p>
+        Cloudflare checks that a person, not a bot, is signing in, signing up or resetting a password with an email address. It receives technical
+        information about your device and connection to do this.
+      </p>
       <p>The iOS waitlist is kept by Resend, which also sends its emails. See &ldquo;The iOS waitlist&rdquo; below.</p>
 
-      <h2>Smart Scan on iPhone</h2>
-      <p>
-        Smart Scan reads photos of timetables and syllabuses on your iPhone using Apple&rsquo;s Vision framework. The photo is not uploaded to DayBoard or
-        anyone else. Only the items you choose to add are saved, in the same way as anything you type. Names you teach Smart Scan for your classes are kept
-        only on your iPhone.
-      </p>
+      <h2 id="iphone">On your iPhone</h2>
+      <ul>
+        <li>
+          <strong>Smart Scan</strong> reads schedules from your camera or photos, and text you type or paste, entirely on your iPhone. Your photos and the
+          text in them are never sent to us or anyone else. Only the items you choose to add are saved.
+        </li>
+        <li>
+          <strong>Widgets, Live Activities and reminders</strong> use a copy of your upcoming plans kept on your iPhone. Reminders are scheduled on your
+          iPhone; no push notification service is used.
+        </li>
+        <li>
+          <strong>Your iPhone&rsquo;s calendars.</strong> If you choose to connect them, DayBoard shows events from the calendars on your iPhone beside
+          your plans. It only reads them and never changes them. The events stay on your iPhone: they are not sent to us or anyone else, and
+          disconnecting removes them from DayBoard. They appear in widgets and Live Activities only if you turn that on.
+        </li>
+        <li>
+          <strong>The assistant</strong> works entirely on your iPhone. Your questions and its answers are never sent anywhere.
+        </li>
+      </ul>
 
       <h2>Importing from Canvas</h2>
       <p>
@@ -78,10 +96,10 @@ export default function PrivacyPage() {
         your device. You can disconnect it at any time from Settings → Import from Canvas → Disconnect.
       </p>
 
-      <h2>Notifications, widgets and Live Activities</h2>
+      <h2>Notifications</h2>
       <p>
-        Reminders are created on your device from your own schedule, after you allow notifications. On iPhone, widgets and Live Activities show your plans
-        on your Home Screen and Lock Screen; they are drawn on the device from data DayBoard already has.
+        Reminders are created on your device from your own schedule, after you allow notifications. For the iPhone, see{" "}
+        <a href="#iphone">On your iPhone</a>.
       </p>
 
       <h2 id="waitlist">The iOS waitlist</h2>
@@ -110,7 +128,12 @@ export default function PrivacyPage() {
         <li>Change or remove anything you have added, at any time.</li>
         <li>On the web and Android, download a copy of all your data from Settings → General → Backup.</li>
         <li>
-          Delete your account and everything in it from Settings → Profile → Delete account. Deletion is permanent and happens straight away.{" "}
+          On the web and Android, delete your account and everything in it from Settings → Profile → Delete account. Deletion is permanent and happens
+          straight away.
+        </li>
+        <li>
+          In the iPhone app, go to More → Settings → Profile → Delete account. This permanently deletes your account and everything in it. If you use
+          Sign in with Apple, DayBoard&rsquo;s access to your Apple Account is removed too.{" "}
           <Link href="/data-deletion">More about deleting your data</Link>.
         </li>
       </ul>

@@ -16,13 +16,13 @@ export const THIRD_PARTIES: readonly ThirdParty[] = [
   { name: "Vercel", use: "Hosts the website and the web app", terms: "https://vercel.com/legal/terms", privacy: "https://vercel.com/legal/privacy-policy" },
   {
     name: "Anthropic",
-    use: "Powers the full assistant, only when you’re signed in and ask",
+    use: "Powers the full assistant in the web and Android apps, only when you’re signed in and ask",
     terms: "https://www.anthropic.com/legal/commercial-terms",
     privacy: "https://www.anthropic.com/legal/privacy"
   },
   {
     name: "Cloudflare Turnstile",
-    use: "Tells people from bots at email sign-up, and on the iOS waitlist when switched on",
+    use: "Checks that a person, not a bot, is signing in, signing up or resetting a password with an email address, and on the iOS waitlist when switched on",
     terms: "https://www.cloudflare.com/website-terms/",
     privacy: "https://www.cloudflare.com/turnstile-privacy-policy/"
   },
