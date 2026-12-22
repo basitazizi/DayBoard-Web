@@ -39,7 +39,7 @@ const FEATURES = [
 
 const STEPS = [
   { when: "Now", title: "You join", body: "A quick welcome email." },
-  { when: "Next", title: "TestFlight beta", body: "Your invite to try it early." },
+  { when: "Next", title: "TestFlight beta", body: "Your invite, if you chose to test it." },
   { when: "Later", title: "App Store", body: "One note at launch." }
 ];
 
@@ -67,7 +67,7 @@ export default function WaitlistPage() {
               <br />
               iPhone.
             </h1>
-            <p className="lede mt-5 max-w-[460px]">Get an invite when the TestFlight beta opens, and a note at launch. No account needed.</p>
+            <p className="lede mt-5 max-w-[460px]">Test the beta early, or just hear when it launches. No account needed.</p>
 
             {open ? (
               <WaitlistForm mode="live" siteKey={turnstileSiteKey()} />

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { APP_URL } from "@/lib/site";
-import { emailSchema, nameSchema, reasonSchema } from "@/lib/waitlist/schema";
+import { BETA_MESSAGE, betaSchema, emailSchema, nameSchema, reasonSchema, type BetaChoice } from "@/lib/waitlist/schema";
 import { Turnstile } from "./turnstile";
 
 type View = "idle" | "sending" | "success" | "error";
-type Field = "email" | "name" | "reason";
+type Field = "email" | "beta" | "name" | "reason";
 
 /**
  * mode "live": posts to /api/waitlist (only rendered when the server says the waitlist is open).
@@ -19,14 +19,16 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
   const [errField, setErrField] = useState<Field | null>(null);
   const [greet, setGreet] = useState("");
   const [joined, setJoined] = useState("");
+  const [chosen, setChosen] = useState<BetaChoice>("yes");
   const [token, setToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
   const openedAt = useRef(0);
   const emailRef = useRef<HTMLInputElement>(null);
+  const betaRef = useRef<HTMLInputElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const reasonRef = useRef<HTMLTextAreaElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const ids = { email: useId(), name: useId(), reason: useId(), err: useId() };
+  const ids = { email: useId(), beta: useId(), name: useId(), reason: useId(), err: useId() };
 
   useEffect(() => {
     openedAt.current = Date.now();
@@ -40,7 +42,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
     setView("error");
     setMessage(msg);
     setErrField(f);
-    ({ email: emailRef, name: nameRef, reason: reasonRef } as const)[f ?? "email"].current?.focus();
+    ({ email: emailRef, beta: betaRef, name: nameRef, reason: reasonRef } as const)[f ?? "email"].current?.focus();
   }
 
   function clearError() {
@@ -57,6 +59,8 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
     const fd = new FormData(e.currentTarget);
     const check = emailSchema.safeParse(String(fd.get("email") ?? ""));
     if (!check.success) return fail(check.error.issues[0]?.message ?? "Enter a full email address, like name@example.com.");
+    const beta = betaSchema.safeParse(fd.get("beta"));
+    if (!beta.success) return fail(BETA_MESSAGE, "beta");
     const name = nameSchema.safeParse(String(fd.get("name") ?? ""));
     if (!name.success) return fail(name.error.issues[0]?.message ?? "Check your name.", "name");
     const reason = reasonSchema.safeParse(String(fd.get("reason") ?? ""));
@@ -70,6 +74,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
       window.setTimeout(() => {
         setJoined(check.data);
         setGreet(name.data);
+        setChosen(beta.data);
         setView("success");
       }, 900);
       return;
@@ -81,6 +86,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: check.data,
+          beta: beta.data,
           name: name.data,
           reason: reason.data,
           turnstileToken: token,
@@ -92,6 +98,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
       if (res.ok && data.ok) {
         setJoined(check.data);
         setGreet(name.data);
+        setChosen(beta.data);
         setView("success");
       } else {
         fail(data.message ?? "Something went wrong on our side, and nothing was saved. Please try again.", data.field ?? (res.status === 400 ? "email" : null));
@@ -132,22 +139,22 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
               <strong className="font-medium text-white">Joined the waitlist</strong>, today
             </span>
           </li>
-          <li className="grid grid-cols-[22px_1fr] gap-3">
-            <span aria-hidden="true" className="mt-px flex size-[22px] items-center justify-center rounded-full border border-line-strong text-xs text-silver">
-              2
-            </span>
-            <span>
-              <strong className="font-medium text-white">TestFlight beta</strong>, we&rsquo;ll email your invitation
-            </span>
-          </li>
-          <li className="grid grid-cols-[22px_1fr] gap-3">
-            <span aria-hidden="true" className="mt-px flex size-[22px] items-center justify-center rounded-full border border-line-strong text-xs text-silver">
-              3
-            </span>
-            <span>
-              <strong className="font-medium text-white">App Store launch</strong>, one last email
-            </span>
-          </li>
+          {(chosen === "yes"
+            ? [
+                ["TestFlight beta", "we\u2019ll email your invitation"],
+                ["App Store launch", "one last email"]
+              ]
+            : [["App Store launch", "we\u2019ll email you once"]]
+          ).map(([t, d], i) => (
+            <li key={t} className="grid grid-cols-[22px_1fr] gap-3">
+              <span aria-hidden="true" className="mt-px flex size-[22px] items-center justify-center rounded-full border border-line-strong text-xs text-silver">
+                {i + 2}
+              </span>
+              <span>
+                <strong className="font-medium text-white">{t}</strong>, {d}
+              </span>
+            </li>
+          ))}
         </ol>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
           <a href={APP_URL} className="btn btn-secondary h-14 w-full sm:w-auto">
@@ -174,7 +181,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
   const sending = view === "sending";
   const bad = (f: Field) => invalid && errField === f;
   const field =
-    "block w-full rounded-2xl border bg-[#0c0c0c] px-[18px] text-[17px] text-white transition-[border-color,box-shadow] placeholder:text-[#5f5f64] focus:border-silver focus:shadow-[0_0_0_4px_rgba(192,192,192,.16)] focus:outline-none read-only:opacity-70";
+    "block w-full scroll-mt-32 rounded-2xl border bg-[#0c0c0c] px-[18px] text-[17px] text-white transition-[border-color,box-shadow] placeholder:text-[#5f5f64] focus:border-silver focus:shadow-[0_0_0_4px_rgba(192,192,192,.16)] focus:outline-none read-only:opacity-70";
   const border = (f: Field) => (bad(f) ? "border-rose" : "border-[#2a2a2a]");
 
   return (
@@ -204,6 +211,51 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
           className={`${field} h-[60px] ${border("email")}`}
         />
       </div>
+
+      <fieldset aria-describedby={bad("beta") ? ids.err : undefined}>
+        <legend className="mb-2.5 flex w-full items-baseline justify-between text-[15px] font-medium text-snow">
+          Do you want to test the beta?
+          <span className="text-[13px] font-normal text-mute-2">Required</span>
+        </legend>
+        <div className="grid gap-3">
+          {(
+            [
+              ["yes", "Yes, invite me to test it", "Get a TestFlight invite before launch."],
+              ["no", "No, just tell me at launch", "One email when it\u2019s on the App Store."]
+            ] as const
+          ).map(([value, title, hint], i) => (
+            <label
+              key={value}
+              className={`flex min-h-[76px] cursor-pointer items-start gap-3.5 rounded-2xl border bg-[#0c0c0c] p-4 transition-[border-color,background-color,box-shadow] has-[:checked]:border-white has-[:checked]:bg-[#151515] has-[:focus-visible]:shadow-[0_0_0_4px_rgba(192,192,192,.22)] ${
+                bad("beta") ? "border-rose" : "border-[#2a2a2a] hover:border-[#4a4a4a]"
+              }`}
+            >
+              <input
+                ref={i === 0 ? betaRef : undefined}
+                type="radio"
+                name="beta"
+                value={value}
+                required
+                aria-required="true"
+                aria-invalid={bad("beta")}
+                disabled={sending}
+                onChange={clearError}
+                className="peer sr-only scroll-mt-32"
+              />
+              <span
+                aria-hidden="true"
+                className="mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 border-[#5f5f64] peer-checked:border-white peer-checked:[&>span]:scale-100"
+              >
+                <span className="size-2.5 scale-0 rounded-full bg-white transition-transform" />
+              </span>
+              <span>
+                <span className="block text-[16px] font-medium leading-snug text-white">{title}</span>
+                <span className="mt-1 block text-[14px] leading-snug text-mute">{hint}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <div>
         <label htmlFor={ids.name} className="mb-2.5 flex items-baseline justify-between text-[15px] font-medium text-snow">

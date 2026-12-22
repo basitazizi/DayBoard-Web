@@ -5,6 +5,7 @@ import { WaitlistWelcome, WELCOME_SUBJECT, waitlistWelcomeText } from "@/emails/
 import { APP_URL, SITE_URL } from "@/lib/site";
 import type { WaitlistConfig } from "./config";
 import { sha256, unsubscribeParams } from "./crypto";
+import type { BetaChoice } from "./schema";
 
 /**
  * The waitlist lives in Resend: each person is a contact in the "iOS waitlist" segment, and the
@@ -27,10 +28,11 @@ export const unsubscribeUrl = (cfg: WaitlistConfig, email: string) => `${SITE_UR
 const log = (step: string, err: { name?: string; message?: string; statusCode?: number | null } | null) =>
   console.error(`waitlist: ${step} failed`, err?.name ?? "", err?.statusCode ?? "", err?.message ?? "");
 
-export type Joiner = { email: string; name: string; reason: string };
+export type Joiner = { email: string; beta: BetaChoice; name: string; reason: string };
 
-export async function joinWaitlist(cfg: WaitlistConfig, { email, name, reason }: Joiner): Promise<JoinResult> {
+export async function joinWaitlist(cfg: WaitlistConfig, { email, beta, name, reason }: Joiner): Promise<JoinResult> {
   const resend = client(cfg.resendKey);
+  const properties = { wants_beta: beta, ...(reason ? { join_reason: reason } : {}) };
 
   // 1. Is this address already known?
   const existing = await resend.contacts.get({ email });
@@ -54,19 +56,28 @@ export async function joinWaitlist(cfg: WaitlistConfig, { email, name, reason }:
         return "failed";
       }
     }
-    if (existing.data.unsubscribed) {
-      // They unsubscribed before and chose to join again.
-      const upd = await resend.contacts.update({
-        email,
-        unsubscribed: false,
-        ...(name ? { firstName: name } : {}),
-        ...(reason ? { properties: { join_reason: reason } } : {})
-      });
-      if (upd.error) {
-        log("resubscribe", upd.error);
-        return "failed";
-      }
-      rejoined = true;
+    // Save their answers: a returning subscriber is turned back on; someone Resend already knew
+    // from elsewhere keeps their saved name.
+    const upd = await resend.contacts.update({
+      email,
+      ...(existing.data.unsubscribed ? { unsubscribed: false } : {}),
+      ...(name && (existing.data.unsubscribed || !existing.data.first_name) ? { firstName: name } : {}),
+      properties
+    });
+    if (upd.error) {
+      log(existing.data.unsubscribed ? "resubscribe" : "contact update", upd.error);
+      return "failed";
+    }
+    rejoined = existing.data.unsubscribed;
+    if (cfg.betaSegmentId) {
+      const inBeta = inSegment.data.data.some((s) => s.id === cfg.betaSegmentId);
+      const change =
+        beta === "yes" && !inBeta
+          ? await resend.contacts.segments.add({ email, segmentId: cfg.betaSegmentId })
+          : beta === "no" && inBeta
+            ? await resend.contacts.segments.remove({ email, segmentId: cfg.betaSegmentId })
+            : null;
+      if (change?.error) log("beta segment", change.error);
     }
   } else if (existing.error && existing.error.statusCode !== 404 && existing.error.name !== "not_found") {
     log("contact lookup", existing.error);
@@ -77,8 +88,8 @@ export async function joinWaitlist(cfg: WaitlistConfig, { email, name, reason }:
       email,
       unsubscribed: false,
       ...(name ? { firstName: name } : {}),
-      ...(reason ? { properties: { join_reason: reason } } : {}),
-      segments: [{ id: cfg.segmentId }]
+      properties,
+      segments: [{ id: cfg.segmentId }, ...(beta === "yes" && cfg.betaSegmentId ? [{ id: cfg.betaSegmentId }] : [])]
     });
     if (add.error) {
       // Two sign-ups racing for the same address: the other one won, so this one is a duplicate.
@@ -90,7 +101,7 @@ export async function joinWaitlist(cfg: WaitlistConfig, { email, name, reason }:
   }
 
   // 3. Send the welcome email.
-  const sent = await sendWelcome(cfg, email, name, rejoined);
+  const sent = await sendWelcome(cfg, email, name, beta, rejoined);
   if (!sent) {
     // Don't keep someone on the list who never heard from us. They can simply try again.
     if (created) {
@@ -102,9 +113,9 @@ export async function joinWaitlist(cfg: WaitlistConfig, { email, name, reason }:
   return "joined";
 }
 
-async function sendWelcome(cfg: WaitlistConfig, email: string, name: string, rejoined: boolean): Promise<boolean> {
+async function sendWelcome(cfg: WaitlistConfig, email: string, name: string, beta: BetaChoice, rejoined: boolean): Promise<boolean> {
   const unsub = unsubscribeUrl(cfg, email);
-  const props = { siteUrl: SITE_URL, appUrl: APP_URL, unsubscribeUrl: unsub, name };
+  const props = { siteUrl: SITE_URL, appUrl: APP_URL, unsubscribeUrl: unsub, name, beta };
   const html = await render(<WaitlistWelcome {...props} />);
   const { error } = await client(cfg.resendKey).emails.send(
     {

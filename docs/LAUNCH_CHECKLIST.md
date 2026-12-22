@@ -41,7 +41,8 @@ Live. Settings are Vercel environment variables on `dayboard-web` (Production an
 `WAITLIST_FROM_EMAIL`, `WAITLIST_SIGNING_SECRET` (Sensitive) and `NEXT_PUBLIC_SITE_URL`.
 
 - **See who's signed up:** Resend → Audience → Segments → "iOS waitlist". The created date is when they joined.
-- **Announce TestFlight or the App Store launch:** Resend → Broadcasts → new broadcast to the "iOS waitlist" segment,
+- **Announce TestFlight:** Resend → Broadcasts → new broadcast to the **"iOS beta testers"** segment (only people who asked to test).
+- **Announce the App Store launch:** Resend → Broadcasts → new broadcast to the **"iOS waitlist"** segment (everyone),
   from `DayBoard <ios-waitlist@getdayboard.app>`, with `{{{RESEND_UNSUBSCRIBE_URL}}}` in the footer. Send yourself a test first.
 - **Delete someone on request:** remove the contact in Resend.
 - **Pause sign-ups:** set `WAITLIST_ENABLED` to `false` and redeploy.

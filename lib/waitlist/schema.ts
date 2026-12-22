@@ -24,8 +24,14 @@ export const reasonSchema = z
   .max(280, "Keep it under 280 characters.")
   .refine((s) => plain(s.replace(/\n/g, " ")), "Leave out links and special characters.");
 
+/** Required: "yes" to get a TestFlight invite, "no" to hear only at App Store launch. */
+export const BETA_MESSAGE = "Choose one: test the beta, or wait for launch.";
+export const betaSchema = z.enum(["yes", "no"], { message: BETA_MESSAGE });
+export type BetaChoice = z.infer<typeof betaSchema>;
+
 export const waitlistSchema = z.object({
   email: emailSchema,
+  beta: betaSchema,
   /** Optional. Used to greet them by name. */
   name: nameSchema.optional().default(""),
   /** Optional. Why they're joining, for the owner to read in Resend. */

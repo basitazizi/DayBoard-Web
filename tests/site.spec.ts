@@ -158,7 +158,7 @@ test.describe("iOS waitlist (closed in tests: nothing reaches Resend)", () => {
 
   test("the form checks the email before sending", async ({ page }) => {
     await page.goto("/waitlist");
-    const email = page.getByLabel("Email");
+    const email = page.getByRole("textbox", { name: /^Email/ });
     await email.fill("alex@school");
     await page.getByRole("button", { name: "Join the waitlist" }).click();
     await expect(page.locator("form [role=alert]")).toContainText("Enter a full email address");
@@ -168,7 +168,8 @@ test.describe("iOS waitlist (closed in tests: nothing reaches Resend)", () => {
 
   test("name and reason are optional, and checked when given", async ({ page }) => {
     await page.goto("/waitlist");
-    await page.getByLabel("Email").fill("alex@example.com");
+    await page.getByRole("textbox", { name: /^Email/ }).fill("alex@example.com");
+    await page.getByText("Yes, invite me to test it").click();
     await page.getByLabel("First name").fill("<b>Alex</b>");
     await page.getByRole("button", { name: "Join the waitlist" }).click();
     await expect(page.locator("form [role=alert]")).toContainText("name");
@@ -177,15 +178,30 @@ test.describe("iOS waitlist (closed in tests: nothing reaches Resend)", () => {
     await page.getByLabel("Why are you joining?").fill("Keeping classes in one place");
     await page.getByRole("button", { name: "Join the waitlist" }).click();
     await expect(page.getByRole("heading", { name: "You’re in, Alex." })).toBeFocused();
+    await expect(page.getByRole("status")).toContainText("TestFlight beta");
+  });
+
+  test("choosing beta or launch is required", async ({ page }) => {
+    await page.goto("/waitlist");
+    await page.getByRole("textbox", { name: /^Email/ }).fill("alex@example.com");
+    await page.getByRole("button", { name: "Join the waitlist" }).click();
+    await expect(page.locator("form [role=alert]")).toContainText("test the beta, or wait for launch");
+    await expect(page.getByLabel("Yes, invite me to test it")).toBeFocused();
+    await page.getByText("No, just tell me at launch").click();
+    await page.getByRole("button", { name: "Join the waitlist" }).click();
+    const status = page.getByRole("status");
+    await expect(status).toContainText("App Store launch");
+    await expect(status).not.toContainText("TestFlight beta");
   });
 
   test("the preview shows the confirmation screen", async ({ page }) => {
     await page.goto("/waitlist");
-    await page.getByLabel("Email").fill("alex@example.com");
+    await page.getByRole("textbox", { name: /^Email/ }).fill("alex@example.com");
+    await page.getByText("No, just tell me at launch").click();
     await page.getByRole("button", { name: "Join the waitlist" }).click();
     await expect(page.getByRole("heading", { name: "You’re on the list." })).toBeFocused();
     await page.getByRole("button", { name: "Use a different email" }).click();
-    await expect(page.getByLabel("Email")).toBeVisible();
+    await expect(page.getByRole("textbox", { name: /^Email/ })).toBeVisible();
   });
 
   test("a forged unsubscribe link is refused and GET changes nothing", async ({ request }) => {

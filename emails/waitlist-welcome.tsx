@@ -11,10 +11,22 @@ export type WaitlistWelcomeProps = {
   unsubscribeUrl: string;
   /** Optional first name, already validated. */
   name?: string;
+  /** "yes": they asked for a TestFlight invite. "no": they only want to hear at launch. */
+  beta?: "yes" | "no";
 };
 
 export const WELCOME_SUBJECT = "You're on the DayBoard iOS waitlist!";
-const PREVIEW = "We'll email you when the TestFlight beta opens, and again at launch.";
+/** What happens next, in the order it happens, for their choice. */
+export const nextSteps = (beta: "yes" | "no" = "yes") =>
+  beta === "yes"
+    ? [
+        "When the TestFlight beta opens, we\u2019ll email you an invitation to try it.",
+        "When DayBoard arrives on the App Store, we\u2019ll email you once more."
+      ]
+    : ["When DayBoard arrives on the App Store, we\u2019ll email you once. That\u2019s the only email you\u2019ll get from us."];
+
+const preview = (beta: "yes" | "no" = "yes") =>
+  beta === "yes" ? "We'll email you when the TestFlight beta opens, and again at launch." : "We'll email you once, when DayBoard is on the App Store.";
 
 const font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 const ink = "#0a0a0a";
@@ -40,7 +52,7 @@ const darkCss = `
 
 const p = { margin: "16px 0 0", fontSize: "16px", lineHeight: "1.6", color: body, fontFamily: font };
 
-export function WaitlistWelcome({ siteUrl, appUrl, unsubscribeUrl, name }: WaitlistWelcomeProps) {
+export function WaitlistWelcome({ siteUrl, appUrl, unsubscribeUrl, name, beta = "yes" }: WaitlistWelcomeProps) {
   const appHost = appUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
     <Html lang="en" dir="ltr">
@@ -49,7 +61,7 @@ export function WaitlistWelcome({ siteUrl, appUrl, unsubscribeUrl, name }: Waitl
         <meta name="supported-color-schemes" content="light dark" />
         <style>{darkCss}</style>
       </Head>
-      <Preview>{PREVIEW}</Preview>
+      <Preview>{preview(beta)}</Preview>
       <Body className="bg" style={{ margin: 0, padding: 0, backgroundColor: "#f4f4f5", fontFamily: font }}>
         {/* Full-width background table: the body's own colour isn't reliable across clients or in dark mode. */}
         <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} border={0} className="bg" style={{ backgroundColor: "#f4f4f5" }}>
@@ -106,10 +118,7 @@ export function WaitlistWelcome({ siteUrl, appUrl, unsubscribeUrl, name }: Waitl
             </Text>
             <table role="presentation" cellPadding={0} cellSpacing={0} border={0}>
               <tbody>
-                {[
-                  "When the TestFlight beta opens, we\u2019ll email you an invitation to try it.",
-                  "When DayBoard arrives on the App Store, we\u2019ll email you once more."
-                ].map((s, i) => (
+                {nextSteps(beta).map((s, i) => (
                   <tr key={s}>
                     <td className="t" valign="top" style={{ width: "26px", fontSize: "15px", lineHeight: "1.6", color: ink, fontFamily: font }}>
                       {i + 1}.
@@ -122,7 +131,7 @@ export function WaitlistWelcome({ siteUrl, appUrl, unsubscribeUrl, name }: Waitl
               </tbody>
             </table>
             <Text className="m" style={{ ...p, fontSize: "15px", marginTop: "6px" }}>
-              That&rsquo;s all we&rsquo;ll send: no newsletters, no promotions.
+              {beta === "yes" ? <>That&rsquo;s all we&rsquo;ll send: no newsletters, no promotions.</> : <>No newsletters, no promotions.</>}
             </Text>
 
             <Text className="m" style={{ ...p, marginTop: "28px" }}>
@@ -195,7 +204,7 @@ WaitlistWelcome.PreviewProps = {
 export default WaitlistWelcome;
 
 /** Plain-text twin, for clients and filters that read text only. */
-export function waitlistWelcomeText({ siteUrl, appUrl, unsubscribeUrl, name }: WaitlistWelcomeProps) {
+export function waitlistWelcomeText({ siteUrl, appUrl, unsubscribeUrl, name, beta = "yes" }: WaitlistWelcomeProps) {
   return [
     name ? `You're on the list, ${name}.` : "You're on the list.",
     "",
@@ -204,9 +213,8 @@ export function waitlistWelcomeText({ siteUrl, appUrl, unsubscribeUrl, name }: W
     "DayBoard is a student planner that keeps classes, assignments, exams, tasks and habits in one place, so you always know what's next.",
     "",
     "WHAT HAPPENS NEXT",
-    "1. When the TestFlight beta opens, we'll email you an invitation to try it.",
-    "2. When DayBoard arrives on the App Store, we'll email you once more.",
-    "That's all we'll send: no newsletters, no promotions.",
+    ...nextSteps(beta).map((t, i) => `${i + 1}. ${t.replace(/\u2019/g, "'")}`),
+    beta === "yes" ? "That's all we'll send: no newsletters, no promotions." : "No newsletters, no promotions.",
     "",
     "Until then, DayBoard already works on the web and on Android.",
     `Explore DayBoard: ${siteUrl}`,

@@ -39,8 +39,10 @@ Single opt-in, stored in Resend. No database.
 - **Unsubscribe**: signed links (`WAITLIST_SIGNING_SECRET`) to `/waitlist/unsubscribe`, which changes nothing until
   the button is pressed, plus one-click unsubscribe from mail apps (`List-Unsubscribe-Post`). It sets the contact to
   unsubscribed, which Resend broadcasts respect.
-- **Announcements** (TestFlight, App Store): send a Resend broadcast to the "iOS waitlist" segment from the
-  Resend dashboard, with `{{{RESEND_UNSUBSCRIBE_URL}}}` in the footer.
+- **Beta or launch:** each person must choose. Their answer is saved as the `wants_beta` property ("yes"/"no"), and
+  people who said yes are also added to the "iOS beta testers" segment (`RESEND_BETA_SEGMENT_ID`).
+- **Announcements:** send Resend broadcasts from the Resend dashboard, with `{{{RESEND_UNSUBSCRIBE_URL}}}` in the
+  footer: the TestFlight invite to "iOS beta testers", the App Store launch to "iOS waitlist" (everyone).
 
 It's closed unless `WAITLIST_ENABLED=true` and the Resend values are set; until then `/api/waitlist` answers 503. In
 `npm run dev`, a closed waitlist shows a preview form that sends nothing. The test suite always runs it closed.

@@ -8,6 +8,8 @@ import "server-only";
 export type WaitlistConfig = {
   resendKey: string;
   segmentId: string;
+  /** Optional. People who want the TestFlight beta are also added here. */
+  betaSegmentId: string | null;
   fromEmail: string;
   signingSecret: string;
   /** Optional. Both Turnstile keys must be set for the check to be used. */
@@ -21,7 +23,7 @@ export function waitlistConfig(): WaitlistConfig | null {
   const fromEmail = process.env.WAITLIST_FROM_EMAIL ?? "";
   const signingSecret = process.env.WAITLIST_SIGNING_SECRET ?? "";
   if (!resendKey || !segmentId || !fromEmail || signingSecret.length < 32) return null;
-  return { resendKey, segmentId, fromEmail, signingSecret, turnstileSecret: turnstileKeys()?.secret ?? null };
+  return { resendKey, segmentId, betaSegmentId: process.env.RESEND_BETA_SEGMENT_ID || null, fromEmail, signingSecret, turnstileSecret: turnstileKeys()?.secret ?? null };
 }
 
 function turnstileKeys() {
