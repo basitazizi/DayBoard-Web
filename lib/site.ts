@@ -53,7 +53,7 @@ export const IOS_SCREENS: Record<"today" | "welcome" | "lockScreen" | "homeWidge
 export const LEGAL_REVIEWED = true;
 export const LEGAL_UPDATED = "December 21, 2026";
 /** The Privacy Policy and Terms (which share the list of outside services) were last changed on this date. */
-export const PRIVACY_UPDATED = "December 22, 2026";
+export const PRIVACY_UPDATED = "December 23, 2026";
 
 /** Shown beside iPhone screenshots: the app is still before release. */
 export const IOS_PREVIEW_NOTE = "Early look at the iPhone app. The design can change at any time.";
