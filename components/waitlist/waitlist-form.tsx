@@ -203,7 +203,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
           required
           aria-required="true"
           maxLength={254}
-          placeholder="you@school.edu"
+          placeholder="you@gmail.com"
           readOnly={sending}
           aria-invalid={bad("email")}
           aria-describedby={bad("email") ? ids.err : undefined}
