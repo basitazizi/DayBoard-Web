@@ -54,7 +54,7 @@ export default function WaitlistPage() {
       <div className="relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-56 top-20 size-[900px] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(192,192,192,.12),transparent_70%)]"
+          className="pointer-events-none absolute -right-56 top-20 size-[900px] bg-[radial-gradient(50%_50%_at_50%_50%,var(--glow),transparent_70%)]"
         />
         <div className="wrap relative grid items-start gap-14 pb-12 pt-14 md:pb-24 md:pt-24 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-24 lg:pt-[104px]">
           <div className="fade-in">
@@ -62,7 +62,7 @@ export default function WaitlistPage() {
               <span aria-hidden="true" className="size-[7px] rounded-full bg-amber shadow-[0_0_0_4px_rgba(240,177,70,.14)]" />
               DayBoard for iPhone · preparing for TestFlight
             </p>
-            <h1 className="display text-[clamp(3.25rem,2rem+5vw,5.5rem)] text-white">
+            <h1 className="display text-[clamp(3.25rem,2rem+5vw,5.5rem)] text-fg">
               Be first on
               <br />
               iPhone.
@@ -79,8 +79,8 @@ export default function WaitlistPage() {
                 <WaitlistForm mode="preview" />
               </>
             ) : (
-              <div className="mt-10 max-w-[520px] rounded-[20px] border border-line bg-[#0b0b0b] p-7">
-                <h2 className="text-[22px] font-medium tracking-[-0.02em] text-white">Sign-ups are paused.</h2>
+              <div className="mt-10 max-w-[520px] rounded-[20px] border border-line bg-surface p-7">
+                <h2 className="text-[22px] font-medium tracking-[-0.02em] text-fg">Sign-ups are paused.</h2>
                 <p className="mt-2.5 leading-relaxed text-mute">
                   The waitlist isn&rsquo;t taking emails right now. Until it opens again, you can use DayBoard in Safari on your iPhone.
                 </p>
@@ -106,7 +106,7 @@ export default function WaitlistPage() {
                   ["Works today", "Already on the web and Android."]
                 ].map(([t, d]) => (
                   <div key={t}>
-                    <dt className="font-medium text-white">{t}</dt>
+                    <dt className="font-medium text-fg">{t}</dt>
                     <dd className="mt-1.5 text-[15px] leading-relaxed text-mute">{d}</dd>
                   </div>
                 ))}
@@ -116,9 +116,9 @@ export default function WaitlistPage() {
         </div>
       </div>
 
-      <section aria-labelledby="made-for-iphone" className="border-t border-[#1a1a1a] py-16 md:py-[88px]">
+      <section aria-labelledby="made-for-iphone" className="border-t border-line-soft py-16 md:py-[88px]">
         <div className="wrap">
-          <h2 id="made-for-iphone" className="display text-[clamp(2rem,1.4rem+2.4vw,3rem)] text-white">
+          <h2 id="made-for-iphone" className="display text-[clamp(2rem,1.4rem+2.4vw,3rem)] text-fg">
             Made for iPhone.
           </h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-7">
@@ -127,11 +127,11 @@ export default function WaitlistPage() {
               return (
                 <div key={f.key} className={shot ? "" : "border-t border-line pt-6"}>
                   {shot && (
-                    <div className="overflow-hidden rounded-3xl border border-[#1f1f1f] bg-app-bg">
+                    <div className="overflow-hidden rounded-3xl border border-line-soft bg-app-bg">
                       <Image src={shot} alt={f.alt} width={1206} height={2622} sizes="(min-width: 768px) 33vw, 100vw" className="h-auto w-full" />
                     </div>
                   )}
-                  <h3 className={`${shot ? "mt-5" : ""} text-[19px] font-medium tracking-[-0.02em] text-white`}>{f.title}</h3>
+                  <h3 className={`${shot ? "mt-5" : ""} text-[19px] font-medium tracking-[-0.02em] text-fg`}>{f.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-mute">{f.body}</p>
                 </div>
               );
@@ -140,27 +140,27 @@ export default function WaitlistPage() {
         </div>
       </section>
 
-      <section aria-labelledby="what-next" className="border-t border-[#1a1a1a] py-16 md:py-[88px]">
+      <section aria-labelledby="what-next" className="border-t border-line-soft py-16 md:py-[88px]">
         <div className="wrap">
-          <h2 id="what-next" className="display text-[clamp(2rem,1.4rem+2.4vw,3rem)] text-white">
+          <h2 id="what-next" className="display text-[clamp(2rem,1.4rem+2.4vw,3rem)] text-fg">
             What happens next.
           </h2>
           <ol className="mt-11 grid max-w-[860px] md:grid-cols-3">
             {STEPS.map((s, i) => (
-              <li key={s.title} className={`border-t py-[22px] md:pr-6 md:pb-0 ${i === 0 ? "border-white" : "border-line-strong"}`}>
+              <li key={s.title} className={`border-t py-[22px] md:pr-6 md:pb-0 ${i === 0 ? "border-fg" : "border-line-strong"}`}>
                 <span className="text-[13px] uppercase tracking-[0.04em] text-mute-2">{s.when}</span>
-                <h3 className="mt-2.5 text-lg font-medium text-white">{s.title}</h3>
+                <h3 className="mt-2.5 text-lg font-medium text-fg">{s.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-mute">{s.body}</p>
               </li>
             ))}
           </ol>
           <p className="mt-8 max-w-[560px] text-[15px] leading-relaxed text-mute">
             Can&rsquo;t wait? Use DayBoard now at{" "}
-            <a href={APP_URL} className="text-link text-white">
+            <a href={APP_URL} className="text-link text-fg">
               dayboard.dev
             </a>
             , and on Android from{" "}
-            <a href={PLAY_URL} className="text-link text-white">
+            <a href={PLAY_URL} className="text-link text-fg">
               Google Play
             </a>
             .

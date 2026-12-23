@@ -13,7 +13,7 @@ type Shot = { src: string; alt: string; priority?: boolean; sizes?: string };
 export function AndroidFrame({ src, alt, priority, sizes = "240px", className = "" }: Shot & { className?: string }) {
   return (
     <div className={className}>
-      <div className="relative rounded-[12%/5.6%] bg-[#0b0b0b] p-[2.7%] shadow-[0_0_0_1.5px_#5b5e63,0_0_0_3px_#1c1d1f,0_40px_70px_-20px_rgba(0,0,0,1)]">
+      <div className="relative rounded-[12%/5.6%] bg-[#0b0b0b] p-[2.7%] shadow-[0_0_0_1.5px_#5b5e63,0_0_0_3px_#1c1d1f,0_40px_70px_-20px_var(--cast)]">
       <Image
         src={src}
         alt={alt}
@@ -33,7 +33,7 @@ export function AndroidFrame({ src, alt, priority, sizes = "240px", className = 
 export function IPhoneFrame({ src, alt, priority, sizes = "240px", className = "" }: Shot & { className?: string }) {
   return (
     <div className={className}>
-      <div className="relative rounded-[18%/8.3%] bg-[#050505] p-[3%] shadow-[0_0_0_1.5px_#a7a8ab,0_0_0_3.5px_#4a4b4e,0_40px_70px_-20px_rgba(0,0,0,1)]">
+      <div className="relative rounded-[18%/8.3%] bg-[#050505] p-[3%] shadow-[0_0_0_1.5px_#a7a8ab,0_0_0_3.5px_#4a4b4e,0_40px_70px_-20px_var(--cast)]">
       <Image
         src={src}
         alt={alt}
@@ -53,7 +53,7 @@ export function IPhoneFrame({ src, alt, priority, sizes = "240px", className = "
 export function LaptopFrame({ src, alt, priority, sizes = "(min-width: 1024px) 780px, 100vw", className = "" }: Shot & { className?: string }) {
   return (
     <div className={`px-[4.5%] ${className}`}>
-      <div className="rounded-t-[2.3%] rounded-b-[0.6%] bg-[#0b0b0b] p-[1.5%] pb-[2%] shadow-[0_0_0_1.5px_#34363a,0_50px_100px_-40px_rgba(0,0,0,1)]">
+      <div className="rounded-t-[2.3%] rounded-b-[0.6%] bg-[#0b0b0b] p-[1.5%] pb-[2%] shadow-[0_0_0_1.5px_#34363a,0_50px_100px_-40px_var(--cast)]">
         <Image
           src={src}
           alt={alt}
@@ -75,7 +75,7 @@ export function LaptopFrame({ src, alt, priority, sizes = "(min-width: 1024px) 7
 export function MonitorFrame({ src, alt, className = "" }: Shot & { className?: string }) {
   return (
     <div className={className}>
-      <div className="rounded-[1.4%] bg-[#070707] p-[1.4%] shadow-[0_0_0_1.5px_#2c2d30,0_60px_120px_-40px_rgba(0,0,0,1)]">
+      <div className="rounded-[1.4%] bg-[#070707] p-[1.4%] shadow-[0_0_0_1.5px_#2c2d30,0_60px_120px_-40px_var(--cast)]">
         <Image src={src} alt={alt} width={3840} height={2160} sizes="(min-width: 1080px) 1000px, 100vw" className="block h-auto w-full rounded-[0.4%]" />
       </div>
       <div aria-hidden="true" className="mx-auto h-[7%] min-h-8 w-[18%] bg-gradient-to-r from-[#1a1a1a] via-[#3a3a3a] to-[#1a1a1a] [clip-path:polygon(30%_0,70%_0,80%_100%,20%_100%)]" />

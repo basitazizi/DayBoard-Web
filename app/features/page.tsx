@@ -70,7 +70,7 @@ export default function FeaturesPage() {
       >
         <p className="max-w-[60ch] text-[15px] leading-relaxed text-mute-2">
           Answers can be wrong. Check anything important. See the{" "}
-          <Link href="/privacy" className="text-link text-white">
+          <Link href="/privacy" className="text-link text-fg">
             Privacy Policy
           </Link>{" "}
           for what is sent.
@@ -90,7 +90,7 @@ export default function FeaturesPage() {
             <tbody>
               {ROWS.map(([f, w]) => (
                 <tr key={f} className="border-b border-line">
-                  <th scope="row" className="py-4 pr-6 font-medium text-white">{f}</th>
+                  <th scope="row" className="py-4 pr-6 font-medium text-fg">{f}</th>
                   <td className="py-4 text-mute">{w}</td>
                 </tr>
               ))}

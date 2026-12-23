@@ -4,7 +4,7 @@ import { LEGAL_REVIEWED, LEGAL_UPDATED } from "@/lib/site";
 export function LegalPage({ title, intro, updated = LEGAL_UPDATED, children }: { title: string; intro?: ReactNode; updated?: string; children: ReactNode }) {
   return (
     <article className="wrap pb-28 pt-16 md:pt-28">
-      <h1 className="display max-w-[16ch] text-[clamp(2.75rem,2rem+3.5vw,4.5rem)] text-white">{title}</h1>
+      <h1 className="display max-w-[16ch] text-[clamp(2.75rem,2rem+3.5vw,4.5rem)] text-fg">{title}</h1>
       <p className="mt-5 text-sm text-mute-2">
         Last updated {updated}. We may change this page at any time; the date shows the latest version.
       </p>

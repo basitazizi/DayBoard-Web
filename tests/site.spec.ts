@@ -51,6 +51,35 @@ test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
   }
 });
 
+test.describe("theme", () => {
+  const background = () => getComputedStyle(document.body).backgroundColor;
+
+  test("opens in white, switches to black, and remembers it", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    expect(await page.evaluate(background)).toBe("rgb(255, 255, 255)");
+    const toggle = page.getByRole("button", { name: "Black theme" });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(background)).toBe("rgb(0, 0, 0)");
+    await page.goto("/waitlist");
+    expect(await page.evaluate(background)).toBe("rgb(0, 0, 0)");
+    await page.getByRole("button", { name: "Black theme" }).click();
+    await page.reload();
+    expect(await page.evaluate(background)).toBe("rgb(255, 255, 255)");
+  });
+
+  for (const path of PAGES) {
+    test(`${path} is accessible in black`, async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`)).toEqual([]);
+    });
+  }
+});
+
 test.describe("links", () => {
   test("every internal link resolves", async ({ page, request }) => {
     const seen = new Set<string>();

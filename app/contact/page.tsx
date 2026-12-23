@@ -25,22 +25,22 @@ export default function ContactPage() {
         </p>
       </PageHeader>
       <div className="wrap pb-28">
-        <a href={`mailto:${CONTACT_EMAIL}`} className="text-[clamp(1.25rem,0.9rem+1.6vw,2rem)] font-medium tracking-[-0.02em] text-white underline decoration-[#555] underline-offset-8 hover:decoration-white break-all">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-[clamp(1.25rem,0.9rem+1.6vw,2rem)] font-medium tracking-[-0.02em] text-fg underline decoration-faint underline-offset-8 hover:decoration-fg break-all">
           {CONTACT_EMAIL}
         </a>
         <ul className="mt-14 grid max-w-[1000px] gap-x-12 gap-y-8 md:grid-cols-3">
           {TOPICS.map(([t, d, subject]) => (
             <li key={t} className="border-t border-line pt-4">
-              <h2 className="text-[17px] font-medium text-white">{t}</h2>
+              <h2 className="text-[17px] font-medium text-fg">{t}</h2>
               <p className="mt-2 leading-relaxed text-mute">{d}</p>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`} className="text-link mt-3 inline-block text-sm text-white">
+              <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`} className="text-link mt-3 inline-block text-sm text-fg">
                 Email about this
               </a>
             </li>
           ))}
         </ul>
         <p className="mt-14 text-mute">
-          Looking for answers first? Try the <Link href="/faq" className="text-link text-white">FAQ</Link>.
+          Looking for answers first? Try the <Link href="/faq" className="text-link text-fg">FAQ</Link>.
         </p>
       </div>
     </>

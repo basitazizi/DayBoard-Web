@@ -54,11 +54,11 @@ export default function HomePage() {
       <section aria-labelledby="hero-h" className="relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[44%] h-[760px] w-[1500px] -translate-x-[35%] bg-[radial-gradient(50%_50%_at_50%_40%,rgba(192,192,192,.16),rgba(192,192,192,.04)_55%,transparent_75%)]"
+          className="pointer-events-none absolute left-1/2 top-[44%] h-[760px] w-[1500px] -translate-x-[35%] bg-[radial-gradient(50%_50%_at_50%_40%,var(--glow),transparent_70%,transparent_75%)]"
         />
         <div className="wrap relative pt-14 md:pt-24 lg:pt-[104px]">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-            <h1 id="hero-h" className="display text-[clamp(3.5rem,1.6rem+8.4vw,8rem)] text-white">
+            <h1 id="hero-h" className="display text-[clamp(3.5rem,1.6rem+8.4vw,8rem)] text-fg">
               Your day.
               <br />
               <span className="focus-in">In focus.</span>
@@ -119,13 +119,13 @@ export default function HomePage() {
           className="mx-auto w-[62%] max-w-[248px] lg:ml-20"
         />
         <div>
-          <h2 id="school-h" className="heading max-w-[620px] text-white">
+          <h2 id="school-h" className="heading max-w-[620px] text-fg">
             Built around a student&rsquo;s week.
           </h2>
           <dl className="mt-10 grid max-w-[720px] gap-x-12 gap-y-7 sm:grid-cols-2 md:mt-12">
             {SCHOOL.map(([t, d]) => (
               <div key={t} className="border-t border-line pt-4">
-                <dt className="text-[17px] font-medium text-white">{t}</dt>
+                <dt className="text-[17px] font-medium text-fg">{t}</dt>
                 <dd className="mt-2 leading-relaxed text-mute">{d}</dd>
               </div>
             ))}
@@ -138,7 +138,7 @@ export default function HomePage() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <div className="max-w-[620px]">
             <p className="mb-3.5 text-[15px] text-violet-text">Smart Scan, coming with DayBoard for iPhone</p>
-            <h2 id="scan-h" className="heading text-white">
+            <h2 id="scan-h" className="heading text-fg">
               Photograph your timetable. Keep what&rsquo;s right.
             </h2>
           </div>
@@ -157,7 +157,7 @@ export default function HomePage() {
       {/* HABITS + INSIGHTS */}
       <section aria-label="Habits and insights" className="wrap grid gap-20 pt-32 md:pt-48 lg:grid-cols-2 lg:gap-24">
         <div>
-          <h2 className="heading-sm text-white">
+          <h2 className="heading-sm text-fg">
             Small things,
             <br />
             done most days.
@@ -166,7 +166,7 @@ export default function HomePage() {
           <HabitsDemo />
         </div>
         <div>
-          <h2 className="heading-sm text-white">
+          <h2 className="heading-sm text-fg">
             What your week
             <br />
             is telling you.
@@ -181,7 +181,7 @@ export default function HomePage() {
       {/* WALL DISPLAY */}
       <section aria-labelledby="wall-h" className="wrap pt-32 md:pt-48">
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-8">
-          <h2 id="wall-h" className="heading max-w-[560px] text-white">
+          <h2 id="wall-h" className="heading max-w-[560px] text-fg">
             A calm screen for your desk or wall.
           </h2>
           <p className="max-w-[400px] leading-relaxed text-mute">
@@ -199,7 +199,7 @@ export default function HomePage() {
       <section aria-labelledby="ios-h" className="wrap grid items-center gap-14 pt-32 md:pt-48 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-[72px]">
         <div>
           <p className="mb-3.5 text-[15px] text-mute">DayBoard for iPhone, preparing for TestFlight</p>
-          <h2 id="ios-h" className="heading text-white">
+          <h2 id="ios-h" className="heading text-fg">
             Your next class, on your Lock Screen.
           </h2>
           <p className="mt-5 leading-relaxed text-mute md:text-[17px]">
@@ -242,7 +242,7 @@ export default function HomePage() {
               ["Sign in with Apple", "Or Google, or email. The same account as the web and Android."]
             ].map(([t, d]) => (
               <li key={t} className="bg-ink-1 p-6">
-                <h3 className="font-medium text-white">{t}</h3>
+                <h3 className="font-medium text-fg">{t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-mute">{d}</p>
               </li>
             ))}
@@ -252,7 +252,7 @@ export default function HomePage() {
 
       {/* PLATFORMS */}
       <section id="platforms" aria-labelledby="plat-h" className="wrap pt-32 md:pt-48">
-        <h2 id="plat-h" className="heading mb-10 text-white md:mb-12">
+        <h2 id="plat-h" className="heading mb-10 text-fg md:mb-12">
           One DayBoard. Every screen.
         </h2>
         <PlatformRows />
@@ -262,7 +262,7 @@ export default function HomePage() {
       {/* PRIVACY */}
       <section aria-labelledby="priv-h" className="wrap grid gap-10 pt-32 md:pt-48 lg:grid-cols-[5fr_7fr] lg:gap-[72px]">
         <div>
-          <h2 id="priv-h" className="heading text-white">
+          <h2 id="priv-h" className="heading text-fg">
             Your plans are yours.
           </h2>
           <Link href="/privacy-security" className="text-link mt-6 inline-block font-medium">
@@ -272,7 +272,7 @@ export default function HomePage() {
         <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2 md:gap-y-8">
           {PRIVACY.map(([t, d]) => (
             <div key={t}>
-              <dt className="font-medium text-white">{t}</dt>
+              <dt className="font-medium text-fg">{t}</dt>
               <dd className="mt-1.5 text-[15px] leading-relaxed text-mute">{d}</dd>
             </div>
           ))}
@@ -281,7 +281,7 @@ export default function HomePage() {
 
       {/* FINAL CTA */}
       <section id="get" aria-labelledby="cta-h" className="wrap pb-28 pt-36 md:pb-40 md:pt-56">
-        <h2 id="cta-h" className="display text-[clamp(3.5rem,2rem+6vw,7rem)] text-white">
+        <h2 id="cta-h" className="display text-[clamp(3.5rem,2rem+6vw,7rem)] text-fg">
           Make every
           <br />
           day count.

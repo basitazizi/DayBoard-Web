@@ -15,8 +15,8 @@ export default function SupportPage() {
       title="How can we help?"
       intro={
         <p>
-          Quick answers are in the <Link href="/faq" className="text-link text-white">FAQ</Link>. If you&rsquo;re still stuck, email{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="text-link text-white">{CONTACT_EMAIL}</a>.
+          Quick answers are in the <Link href="/faq" className="text-link text-fg">FAQ</Link>. If you&rsquo;re still stuck, email{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-link text-fg">{CONTACT_EMAIL}</a>.
         </p>
       }
     >

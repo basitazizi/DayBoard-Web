@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal";
+import { PRIVACY_UPDATED } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookies",
@@ -10,9 +11,10 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPage title="Cookies" intro={<p>Short version: this website sets no cookies of its own, and has no analytics or advertising.</p>}>
+    <LegalPage title="Cookies" updated={PRIVACY_UPDATED} intro={<p>Short version: this website sets no cookies of its own, and has no analytics or advertising.</p>}>
       <h2>This website</h2>
       <p>No cookies, no analytics, no tracking pixels, no advertising. The demos run in your browser and store nothing.</p>
+      <p>If you switch this website to its black theme, your browser remembers that choice on your device. It isn&rsquo;t a cookie and is never sent to us.</p>
       <p>
         The iOS waitlist form sets no cookies. If we switch on Cloudflare Turnstile there to tell people from bots, Cloudflare may process technical
         information from your browser to do this. See Cloudflare&rsquo;s own privacy policy for details.

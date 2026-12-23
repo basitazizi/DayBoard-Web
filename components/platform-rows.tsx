@@ -14,8 +14,8 @@ const ROWS = [
   {
     name: "Web",
     status: "In your browser",
-    dot: "#fff",
-    statusColor: "text-white",
+    dot: "var(--color-fg)",
+    statusColor: "text-fg",
     text: "DayBoard on any computer, plus the wall display. Nothing to install.",
     more: "/web-app",
     action: { href: APP_URL, label: "Open DayBoard", primary: false, external: true }

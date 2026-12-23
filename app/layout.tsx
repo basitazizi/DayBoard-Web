@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { COMPANY, DESCRIPTION, SITE_URL, TAGLINE } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,8 +28,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover"
@@ -36,11 +37,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={GeistSans.variable}>
+    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
       <body className="min-h-dvh">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <a
           href="#main"
-          className="fixed left-3 top-3 z-[100] -translate-y-24 rounded-xl bg-white px-4 py-3 font-medium text-black transition-transform focus:translate-y-0"
+          className="fixed left-3 top-3 z-[100] -translate-y-24 rounded-xl bg-fg px-4 py-3 font-medium text-ink transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

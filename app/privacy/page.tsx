@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       intro={
         <p>
           DayBoard is a planner for students, made by {COMPANY.name}, the name of its independent developer ({COMPANY.name} is not a registered company). It applies to the DayBoard website, the DayBoard Android app and the DayBoard iPhone app. The web app&rsquo;s own policy is also at{" "}
-          <a href={`${APP_URL}/privacy`} className="text-link text-white">dayboard.dev/privacy</a>.
+          <a href={`${APP_URL}/privacy`} className="text-link text-fg">dayboard.dev/privacy</a>.
         </p>
       }
     >

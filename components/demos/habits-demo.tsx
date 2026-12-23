@@ -27,10 +27,10 @@ export function HabitsDemo() {
               aria-label={`${on ? "Undo check-in for" : "Check in"} ${h.name}`}
               onClick={() => setDone((d) => ({ ...d, [h.key]: !on }))}
               className="flex size-11 items-center justify-center rounded-full border-2 transition-[background-color,border-color,transform] duration-200 active:scale-95"
-              style={{ borderColor: on ? "var(--color-green)" : "#3a3f4b", background: on ? "var(--color-green)" : "transparent" }}
+              style={{ borderColor: on ? "var(--color-green)" : "var(--color-app-line-strong)", background: on ? "var(--color-green)" : "transparent" }}
             >
               {on && (
-                <svg className="pop" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06200f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg className="pop" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
               )}

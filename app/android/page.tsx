@@ -26,7 +26,7 @@ export default function AndroidPage() {
             <span aria-hidden="true" className="size-[7px] rounded-full bg-green" />
             On Google Play
           </p>
-          <h1 className="display max-w-[12ch] text-[clamp(3rem,2rem+5vw,6rem)] text-white">DayBoard for Android.</h1>
+          <h1 className="display max-w-[12ch] text-[clamp(3rem,2rem+5vw,6rem)] text-fg">DayBoard for Android.</h1>
           <p className="lede mt-6 max-w-[52ch]">
             The full DayBoard on your phone: today&rsquo;s plan, classes, assignments, habits and focus, with reminders as notifications. Free, with no ads.
           </p>

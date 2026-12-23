@@ -24,7 +24,7 @@ export default function FaqPage() {
         <div className="max-w-[760px] border-t border-line">
           {FAQ.map(({ q, a }) => (
             <details key={q} className="group border-b border-line">
-              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] font-medium text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] font-medium text-fg [&::-webkit-details-marker]:hidden">
                 {q}
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="shrink-0 text-mute transition-transform duration-200 group-open:rotate-45">
                   <path d="M12 5v14M5 12h14" />
@@ -35,8 +35,8 @@ export default function FaqPage() {
           ))}
         </div>
         <p className="mt-10 text-mute">
-          Something else? See <Link href="/support" className="text-link text-white">Support</Link> or{" "}
-          <Link href="/contact" className="text-link text-white">contact us</Link>.
+          Something else? See <Link href="/support" className="text-link text-fg">Support</Link> or{" "}
+          <Link href="/contact" className="text-link text-fg">contact us</Link>.
         </p>
       </div>
     </>

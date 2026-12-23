@@ -112,13 +112,13 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
 
   if (view === "success") {
     return (
-      <div role="status" className="fade-in mt-9 max-w-[520px] rounded-[22px] border border-line bg-[#0a0a0a] p-6 sm:p-7">
+      <div role="status" className="fade-in mt-9 max-w-[520px] rounded-[22px] border border-line bg-surface p-6 sm:p-7">
         <span className="pop flex size-11 items-center justify-center rounded-full bg-[rgba(93,212,138,.12)]" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </span>
-        <h2 ref={headingRef} tabIndex={-1} className="mt-[18px] text-[30px] font-medium tracking-[-0.035em] text-white focus:outline-none">
+        <h2 ref={headingRef} tabIndex={-1} className="mt-[18px] text-[30px] font-medium tracking-[-0.035em] text-fg focus:outline-none">
           {greet ? `You\u2019re in, ${greet}.` : "You\u2019re on the list."}
         </h2>
         <p className="mt-2.5 leading-relaxed text-mute">
@@ -126,17 +126,17 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
             <>Preview only: nothing was sent or saved.</>
           ) : (
             <>
-              Welcome email sent to <b className="break-all font-medium text-white">{joined}</b>. Not there? Check Promotions or Spam.
+              Welcome email sent to <b className="break-all font-medium text-fg">{joined}</b>. Not there? Check Promotions or Spam.
             </>
           )}
         </p>
-        <ol className="mt-[22px] grid gap-3.5 border-t border-[#1f1f1f] pt-5 text-[15px] leading-normal text-mute">
+        <ol className="mt-[22px] grid gap-3.5 border-t border-line-soft pt-5 text-[15px] leading-normal text-mute">
           <li className="grid grid-cols-[22px_1fr] gap-3">
-            <span aria-hidden="true" className="mt-px flex size-[22px] items-center justify-center rounded-full bg-green text-xs text-black">
+            <span aria-hidden="true" className="mt-px flex size-[22px] items-center justify-center rounded-full bg-green text-xs text-ink">
               ✓
             </span>
             <span>
-              <strong className="font-medium text-white">Joined the waitlist</strong>, today
+              <strong className="font-medium text-fg">Joined the waitlist</strong>, today
             </span>
           </li>
           {(chosen === "yes"
@@ -151,7 +151,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
                 {i + 2}
               </span>
               <span>
-                <strong className="font-medium text-white">{t}</strong>, {d}
+                <strong className="font-medium text-fg">{t}</strong>, {d}
               </span>
             </li>
           ))}
@@ -181,8 +181,8 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
   const sending = view === "sending";
   const bad = (f: Field) => invalid && errField === f;
   const field =
-    "block w-full scroll-mt-32 rounded-2xl border bg-[#0c0c0c] px-[18px] text-[17px] text-white transition-[border-color,box-shadow] placeholder:text-[#5f5f64] focus:border-silver focus:shadow-[0_0_0_4px_rgba(192,192,192,.16)] focus:outline-none read-only:opacity-70";
-  const border = (f: Field) => (bad(f) ? "border-rose" : "border-[#2a2a2a]");
+    "block w-full scroll-mt-32 rounded-2xl border bg-field px-[18px] text-[17px] text-fg transition-[border-color,box-shadow] placeholder:text-placeholder focus:border-silver focus:shadow-[0_0_0_4px_var(--ring)] focus:outline-none read-only:opacity-70";
+  const border = (f: Field) => (bad(f) ? "border-rose" : "border-line-field");
 
   return (
     <form onSubmit={submit} noValidate className="mt-9 grid max-w-[520px] gap-5">
@@ -226,8 +226,8 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
           ).map(([value, title, hint], i) => (
             <label
               key={value}
-              className={`flex min-h-[76px] cursor-pointer items-start gap-3.5 rounded-2xl border bg-[#0c0c0c] p-4 transition-[border-color,background-color,box-shadow] has-[:checked]:border-white has-[:checked]:bg-[#151515] has-[:focus-visible]:shadow-[0_0_0_4px_rgba(192,192,192,.22)] ${
-                bad("beta") ? "border-rose" : "border-[#2a2a2a] hover:border-[#4a4a4a]"
+              className={`flex min-h-[76px] cursor-pointer items-start gap-3.5 rounded-2xl border bg-field p-4 transition-[border-color,background-color,box-shadow] has-[:checked]:border-fg has-[:checked]:bg-ink-2 has-[:focus-visible]:shadow-[0_0_0_4px_var(--ring)] ${
+                bad("beta") ? "border-rose" : "border-line-field hover:border-faint"
               }`}
             >
               <input
@@ -244,12 +244,12 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
               />
               <span
                 aria-hidden="true"
-                className="mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 border-[#5f5f64] peer-checked:border-white peer-checked:[&>span]:scale-100"
+                className="mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 border-faint peer-checked:border-fg peer-checked:[&>span]:scale-100"
               >
-                <span className="size-2.5 scale-0 rounded-full bg-white transition-transform" />
+                <span className="size-2.5 scale-0 rounded-full bg-fg transition-transform" />
               </span>
               <span>
-                <span className="block text-[16px] font-medium leading-snug text-white">{title}</span>
+                <span className="block text-[16px] font-medium leading-snug text-fg">{title}</span>
                 <span className="mt-1 block text-[14px] leading-snug text-mute">{hint}</span>
               </span>
             </label>
@@ -309,7 +309,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
 
       {mode === "live" && siteKey ? <Turnstile siteKey={siteKey} onToken={setToken} resetKey={resetKey} /> : null}
 
-      <p id={ids.err} role="alert" className={`flex items-start gap-2 text-[15px] text-[#ff9db3] ${invalid ? "" : "hidden"}`}>
+      <p id={ids.err} role="alert" className={`flex items-start gap-2 text-[15px] text-error ${invalid ? "" : "hidden"}`}>
         {invalid && (
           <>
             <svg className="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -324,7 +324,7 @@ export function WaitlistForm({ mode, siteKey }: { mode: "live" | "preview"; site
       <div>
         <button type="submit" disabled={sending} aria-disabled={sending} className="btn btn-primary h-[60px] w-full text-[17px]">
           {sending && (
-            <svg className="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+            <svg className="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
               <path d="M12 3a9 9 0 1 0 9 9" />
             </svg>
           )}

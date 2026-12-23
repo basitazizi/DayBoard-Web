@@ -19,8 +19,8 @@ export function InsightsChart() {
         <span className="font-semibold text-app-text">Focus time by day</span>
         <span>Goal 2h a day</span>
       </figcaption>
-      <div role="img" aria-label={`Sample focus time: ${summary}. Goal 120 minutes.`} className="relative mt-5 flex h-40 items-end gap-2 border-b border-[#2a2e38] sm:gap-3">
-        <span aria-hidden="true" className="absolute inset-x-0 border-t border-dashed border-[#3a3f4b]" style={{ bottom: `${(GOAL / MAX) * 100}%` }} />
+      <div role="img" aria-label={`Sample focus time: ${summary}. Goal 120 minutes.`} className="relative mt-5 flex h-40 items-end gap-2 border-b border-app-line sm:gap-3">
+        <span aria-hidden="true" className="absolute inset-x-0 border-t border-dashed border-app-line-strong" style={{ bottom: `${(GOAL / MAX) * 100}%` }} />
         {WEEK.map(([d, m], i) => (
           <span
             key={d}

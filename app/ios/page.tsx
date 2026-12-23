@@ -28,7 +28,7 @@ export default function IosPage() {
     <>
       <section className="wrap pb-20 pt-16 md:pt-28">
         <p className="mb-4 text-[15px] text-silver">{IOS_STATUS}</p>
-        <h1 className="display max-w-[13ch] text-[clamp(3rem,2rem+5vw,6rem)] text-white">DayBoard for iPhone.</h1>
+        <h1 className="display max-w-[13ch] text-[clamp(3rem,2rem+5vw,6rem)] text-fg">DayBoard for iPhone.</h1>
         <p className="lede mt-6 max-w-[56ch]">
           A native app made for iPhone, nearly ready to test. It isn&rsquo;t on the App Store yet. Join the waitlist and we&rsquo;ll email you when the
           TestFlight beta opens.
@@ -67,7 +67,7 @@ export default function IosPage() {
           <li>Only the items you add are saved, the same way as anything you type in.</li>
           <li>Names you teach it for your classes stay on your iPhone.</li>
         </ul>
-        <Link href="/#smart-scan" className="text-link mt-4 inline-block text-white">
+        <Link href="/#smart-scan" className="text-link mt-4 inline-block text-fg">
           Try the Smart Scan demo
         </Link>
       </Section>

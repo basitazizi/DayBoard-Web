@@ -53,7 +53,7 @@ export function SmartScanDemo() {
               onClick={() => goTo(i)}
               aria-current={i === step ? "step" : undefined}
               className="w-full border-t-2 pt-3.5 text-left transition-colors"
-              style={{ borderColor: i <= step ? "var(--color-violet)" : "#262626", color: i <= step ? "#fff" : "#8a8a8e" }}
+              style={{ borderColor: i <= step ? "var(--color-violet)" : "var(--color-line)", color: i <= step ? "var(--color-fg)" : "var(--color-mute-2)" }}
             >
               <span className="text-[13px] tabular-nums">{i + 1}</span>
               <span className="mt-1 block text-[15px] font-medium sm:text-base">{label}</span>
@@ -63,8 +63,8 @@ export function SmartScanDemo() {
       </ol>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-6">
-        <div className="relative hidden h-[420px] items-center justify-center overflow-hidden rounded-3xl border border-[#1f1f1f] bg-[#0b0b0b] md:flex">
-          <div className="relative w-[min(420px,86%)] -rotate-[2.5deg] rounded-md bg-[#f4f1e8] px-5 py-[18px] text-[13px] text-[#222] shadow-[0_24px_50px_-20px_rgba(0,0,0,.9)]">
+        <div className="relative hidden h-[420px] items-center justify-center overflow-hidden rounded-3xl border border-line-soft bg-surface md:flex">
+          <div className="relative w-[min(420px,86%)] -rotate-[2.5deg] rounded-md bg-[#f4f1e8] px-5 py-[18px] text-[13px] text-[#222] shadow-[0_24px_50px_-20px_var(--cast)]">
             <div className="mb-2.5 font-bold">Spring timetable (sample)</div>
             <table className="w-full border-collapse tabular-nums">
               <tbody>
@@ -95,7 +95,7 @@ export function SmartScanDemo() {
               <ul className="mt-4 grid gap-2">
                 {FOUND.map((f, i) => (
                   <li key={f.key} className="fade-in" style={{ animationDelay: `${i * 60}ms` }}>
-                    <label className="flex cursor-pointer items-center gap-3 rounded-[14px] border border-[#2a2e38] bg-app-card px-3.5 py-3 sm:gap-3.5">
+                    <label className="flex cursor-pointer items-center gap-3 rounded-[14px] border border-app-line bg-app-card px-3.5 py-3 sm:gap-3.5">
                       <input
                         type="checkbox"
                         checked={selected[f.key]}
@@ -128,7 +128,7 @@ export function SmartScanDemo() {
                   type="button"
                   onClick={() => setStep(added ? 2 : 3)}
                   disabled={!added && count === 0}
-                  className="h-11 rounded-xl bg-white px-[18px] font-medium text-black transition-transform active:scale-[0.97] disabled:opacity-50"
+                  className="h-11 rounded-xl bg-fg px-[18px] font-medium text-ink transition-transform active:scale-[0.97] disabled:opacity-50"
                 >
                   {added ? "Undo" : `Add ${count} ${count === 1 ? "item" : "items"}`}
                 </button>
@@ -140,7 +140,7 @@ export function SmartScanDemo() {
               <button
                 type="button"
                 onClick={play}
-                className="mt-[18px] h-11 rounded-xl border border-line-strong bg-ink-2 px-[18px] text-white transition-transform active:scale-[0.97]"
+                className="mt-[18px] h-11 rounded-xl border border-line-strong bg-ink-2 px-[18px] text-fg transition-transform active:scale-[0.97]"
               >
                 Play the demo
               </button>
@@ -151,7 +151,7 @@ export function SmartScanDemo() {
       <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-mute-2">An illustration with sample data, not a screenshot. Nothing is scanned or saved on this page.</p>
         {step >= 2 && (
-          <button type="button" onClick={play} className="text-link text-sm text-white">
+          <button type="button" onClick={play} className="text-link text-sm text-fg">
             Play the demo again
           </button>
         )}

@@ -21,7 +21,7 @@ export function CanvasDemo() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-[72px]">
       <div className="lg:sticky lg:top-32">
-        <h2 id="canvas-h" className="heading text-white">Canvas assignments, in your planner.</h2>
+        <h2 id="canvas-h" className="heading text-fg">Canvas assignments, in your planner.</h2>
         <p className="lede mt-5 text-silver">
           Paste your Canvas calendar feed link once. DayBoard brings in titles, due dates, the class and a link back, and checks for changes every day.
           Grades, submissions and files stay in Canvas.
@@ -32,7 +32,7 @@ export function CanvasDemo() {
         <p className="mt-4 text-[13px] text-mute-2">Works with the calendar feed Canvas gives every student. DayBoard isn&rsquo;t affiliated with Instructure.</p>
       </div>
       <div className="grid min-w-0 gap-4">
-        <div className="rounded-[18px] border border-dashed border-[#333] px-5 py-[18px] text-sm tabular-nums text-mute-2">
+        <div className="rounded-[18px] border border-dashed border-line-strong px-5 py-[18px] text-sm tabular-nums text-mute-2">
           <div className="mb-2.5 text-silver">Sample Canvas feed</div>
           {FEED.map((l) => (
             <div key={l} className="py-0.5">
@@ -40,7 +40,7 @@ export function CanvasDemo() {
             </div>
           ))}
         </div>
-        <div className="rounded-[18px] border border-[#2a2e38] bg-app-card px-5 py-[18px]">
+        <div className="rounded-[18px] border border-app-line bg-app-card px-5 py-[18px]">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-[17px] font-semibold text-app-text">Coming up</span>
             <span role="status" className="text-[13px] text-app-sub">
@@ -56,7 +56,7 @@ export function CanvasDemo() {
                     <span className="block truncate text-[15px] font-semibold text-app-text">{c.title}</span>
                     <span className="block text-[13px] text-app-sub">{c.course}</span>
                   </span>
-                  <span title="Imported from Canvas" className="hidden rounded-full border border-[#3a3f4b] px-2 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-app-sub sm:inline">
+                  <span title="Imported from Canvas" className="hidden rounded-full border border-app-line-strong px-2 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-app-sub sm:inline">
                     CANVAS
                   </span>
                   <span className="w-[92px] text-right text-[13px] font-semibold tabular-nums sm:w-[120px]" style={{ color: c.dueColor }}>

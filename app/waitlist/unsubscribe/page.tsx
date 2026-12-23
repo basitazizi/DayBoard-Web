@@ -44,7 +44,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
     title = "Unsubscribe from the iOS waitlist?";
     body = (
       <>
-        <b className="break-all font-medium text-white">{email}</b> will stop getting emails about the DayBoard iPhone beta and launch.
+        <b className="break-all font-medium text-fg">{email}</b> will stop getting emails about the DayBoard iPhone beta and launch.
       </>
     );
     action = (
@@ -59,7 +59,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
     body = (
       <>
         It may have been copied only in part. Open the unsubscribe link from your DayBoard email again, or{" "}
-        <Link href="/contact" className="text-link text-white">
+        <Link href="/contact" className="text-link text-fg">
           contact us
         </Link>{" "}
         and we&rsquo;ll remove you.
@@ -71,7 +71,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
     <div className="wrap pb-28 pt-16 md:pt-28">
       <div className="fade-in max-w-[560px]">
         <p className="mb-4 text-[15px] text-silver">DayBoard iOS waitlist</p>
-        <h1 className="display text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)] text-white">{title}</h1>
+        <h1 className="display text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)] text-fg">{title}</h1>
         <p className="lede mt-5" role={status ? "status" : undefined}>
           {body}
         </p>

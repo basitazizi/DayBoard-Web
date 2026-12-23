@@ -13,11 +13,11 @@ export default function WebAppPage() {
   return (
     <>
       <section className="wrap pb-16 pt-16 md:pt-28">
-        <p className="mb-4 inline-flex items-center gap-2 text-[15px] text-white">
-          <span aria-hidden="true" className="size-[7px] rounded-full bg-white" />
+        <p className="mb-4 inline-flex items-center gap-2 text-[15px] text-fg">
+          <span aria-hidden="true" className="size-[7px] rounded-full bg-fg" />
           In your browser
         </p>
-        <h1 className="display max-w-[13ch] text-[clamp(3rem,2rem+5vw,6rem)] text-white">DayBoard on the web.</h1>
+        <h1 className="display max-w-[13ch] text-[clamp(3rem,2rem+5vw,6rem)] text-fg">DayBoard on the web.</h1>
         <p className="lede mt-6 max-w-[54ch]">Open {APP_HOST} on any computer. Nothing to install, and it works without an account.</p>
         <div className="mt-8 flex flex-wrap gap-2.5">
           <a href={APP_URL} className="btn btn-primary">

@@ -35,7 +35,7 @@ export function NextUpDemo() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-[72px]">
       <div>
-        <h2 id="next-h" className="heading text-white">Know what&rsquo;s next.</h2>
+        <h2 id="next-h" className="heading text-fg">Know what&rsquo;s next.</h2>
         <p className="lede mt-5 text-silver">
           Open DayBoard and the first thing you see is what comes next, with a countdown. Your classes, study sessions, tasks and deadlines sit on one
           timeline below it.
@@ -44,7 +44,7 @@ export function NextUpDemo() {
         <div className="mt-10 hidden sm:block">
           <label htmlFor={sliderId} className="flex justify-between text-sm text-mute-2">
             <span>Move through the day</span>
-            <span className="tabular-nums text-white">{formatTime(now)}</span>
+            <span className="tabular-nums text-fg">{formatTime(now)}</span>
           </label>
           <input
             id={sliderId}
@@ -55,7 +55,7 @@ export function NextUpDemo() {
             value={now}
             onChange={(e) => setNow(Number(e.target.value))}
             aria-valuetext={formatTime(now)}
-            className="mt-3 w-full accent-white"
+            className="mt-3 w-full accent-fg"
           />
         </div>
 
@@ -66,7 +66,7 @@ export function NextUpDemo() {
               type="button"
               aria-pressed={m === now}
               onClick={() => setNow(m)}
-              className="h-11 min-w-0 flex-1 rounded-full border border-line-strong px-1 text-sm tabular-nums transition-colors active:scale-95 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black"
+              className="h-11 min-w-0 flex-1 rounded-full border border-line-strong px-1 text-sm tabular-nums transition-colors active:scale-95 aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-ink"
             >
               {formatTime(m)}
             </button>
@@ -74,7 +74,7 @@ export function NextUpDemo() {
         </div>
       </div>
 
-      <div className="min-w-0 rounded-3xl border border-app-line bg-app-bg p-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,1)] sm:p-5">
+      <div className="min-w-0 rounded-3xl border border-app-line bg-app-bg p-4 shadow-[0_40px_80px_-40px_var(--cast)] sm:p-5">
         <div className="flex items-baseline justify-between px-1.5 pb-4">
           <span className="text-lg font-semibold tracking-[-0.02em] text-app-text sm:text-[22px]">{greeting}</span>
           <SampleBadge>Sample day</SampleBadge>
@@ -84,7 +84,7 @@ export function NextUpDemo() {
           <div className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-[30px]">{up.title}</div>
           <div className="mt-1 text-sm tabular-nums text-[#d6d8de] sm:text-base">{up.detail}</div>
         </div>
-        <ul className="mt-3.5 rounded-[18px] border border-[#2a2e38] bg-app-card px-4 py-2 sm:px-5">
+        <ul className="mt-3.5 rounded-[18px] border border-app-line bg-app-card px-4 py-2 sm:px-5">
           {DAY.map((d) => (
             <li
               key={d.title}

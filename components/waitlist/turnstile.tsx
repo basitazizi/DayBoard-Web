@@ -41,7 +41,7 @@ export function Turnstile({ siteKey, onToken, resetKey }: { siteKey: string; onT
         idRef.current = window.turnstile.render(ref.current, {
           sitekey: siteKey,
           action: "waitlist",
-          theme: "dark",
+          theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
           appearance: "interaction-only",
           callback: (t: string) => cb.current(t),
           "expired-callback": () => cb.current(""),
